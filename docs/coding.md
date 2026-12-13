@@ -2,15 +2,11 @@
 
 ## Python analysis
 
-- [Ruff](https://docs.astral.sh/ruff/) handles linting and formatting. Put project rules in `pyproject.toml` so editors and CI agree. Keep large formatting changes separate from changes to numerical methods.
-- [pytest parametrization](https://docs.pytest.org/en/stable/how-to/parametrize.html) runs one check across several cases. For a unit conversion, include zero, a typical value and a different unit scale. Give each case an informative name so a failed check identifies the input.
-
-### Choose one Python type checker
-
-- [ty](https://docs.astral.sh/ty/) is a good starting point for fast feedback while editing. With ty installed in the project environment, run `uv run ty check` from the project root. Try it on a reader that sometimes returns missing data and check how callers handle `None`.
-- [mypy](https://mypy.readthedocs.io/en/stable/getting_started.html) suits projects with existing mypy settings or plugins. For a gradual rollout, check one annotated package first and tighten the rules as coverage grows.
-
-Use the same checker in development and CI. A type checker can flag a missing array. Two arrays with identical types can still use different units or axis orders, so check those assumptions at the file boundary.
+- [Ruff](https://docs.astral.sh/ruff/) — linting and formatting
+- [pytest](https://docs.pytest.org/en/stable/) — automated testing
+- [pytest-regressions](https://pytest-regressions.readthedocs.io/en/latest/) — comparing outputs against saved reference data
+- [ty](https://docs.astral.sh/ty/) — static type checking
+- [mypy](https://mypy.readthedocs.io/en/stable/) — static type checking
 
 ## Repositories and deployment
 
@@ -30,4 +26,4 @@ Pick a tiny case with a known answer. For a conservative transport solver in a c
 
 Install module-manager using the distribution name `env-module-manager`.
 
-[ruff](https://pypi.org/project/ruff/) · [pytest](https://pypi.org/project/pytest/) · [ty](https://pypi.org/project/ty/) · [mypy](https://pypi.org/project/mypy/) · [gitconductor](https://pypi.org/project/gitconductor/) · [env-module-manager](https://pypi.org/project/env-module-manager/)
+[ruff](https://pypi.org/project/ruff/) · [pytest](https://pypi.org/project/pytest/) · [pytest-regressions](https://pypi.org/project/pytest-regressions/) · [ty](https://pypi.org/project/ty/) · [mypy](https://pypi.org/project/mypy/) · [gitconductor](https://pypi.org/project/gitconductor/) · [env-module-manager](https://pypi.org/project/env-module-manager/)
