@@ -59,4 +59,4 @@ These guides cover other tools we recommend for scientific modelling and HPC, wi
 | Choose a storage layout and read a subset | [File formats](data.md) · [Python data tools](python-data.md) |
 | Calculate a quantity and inspect a field | [Scientific Python](python-science.md) · [Visualisation](visualisation.md) |
 | Set up a workstation or cluster environment | [Editors and IDEs](editors.md) · [Package managers](packages.md) |
-| Maintain code and deploy shared tools | [Coding tools](coding.md) · [AGENTS.md guidance](agents.md) |
+| Maintain code and deploy shared tools | [Coding tools](coding.md) · [CI best practices](ci.md) · [AGENTS.md guidance](agents.md) |
