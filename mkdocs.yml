@@ -46,6 +46,8 @@ nav:
       - Campaign checklist: campaign.md
       - Workflow tools: workflows.md
       - How to be a good HPC user: etiquette.md
+      - Useful Slurm commands: slurm.md
+      - Useful Bash commands: bash.md
       - HPC guides: hpc.md
       - Performance profiling: profiling.md
       - Numerical verification: verification.md

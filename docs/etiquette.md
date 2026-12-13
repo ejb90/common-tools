@@ -2,6 +2,8 @@
 
 A job that fits on one node can still slow down an entire cluster if every rank opens thousands of files. Think about the shared services your job uses as well as the cores you reserve.
 
+Quick references · [Slurm commands](slurm.md) · [Bash commands](bash.md)
+
 ## Before you submit
 
 - **Use the right host.** Edit scripts and submit jobs on the login node. Use an interactive allocation for a debugger, a large notebook or a trial solve. Follow the site's rules for builds, remote IDEs and transfers. [NERSC's job guide](https://docs.nersc.gov/jobs/) shows one site's split.

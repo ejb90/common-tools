@@ -52,6 +52,7 @@ These guides cover other tools we recommend for scientific modelling and HPC, wi
 | --- | --- |
 | Find a benchmark and cite it in a report | [Finding papers](papers.md) · [Scientific reports](reports.md) |
 | Investigate solver code with a local model | [LLMs and coding agents](llms.md) · [Project instructions](agents.md) |
+| Check a job or inspect its output | [Slurm commands](slurm.md) · [Bash commands](bash.md) |
 | Share a cluster responsibly | [How to be a good HPC user](etiquette.md) · [HPC guides](hpc.md) |
 | Find the bottleneck and check accuracy | [Performance profiling](profiling.md) · [Numerical verification](verification.md) |
 | Recreate a run after scratch is purged | [Reproducibility](reproducibility.md) · [Data archiving](archiving.md) |
