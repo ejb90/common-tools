@@ -12,6 +12,8 @@ Plan a simulation campaign, inspect the results and compare runs. Start with one
 
 ## Common projects
 
+The Common Tools project maintains these four tools for building models, running simulations, analysing results and comparing runs.
+
 <div class="grid cards" markdown>
 
 -   :material-cube-outline: **common-models**
@@ -44,7 +46,7 @@ Each project can be used independently. To compare analysis results in common-qa
 
 ## Recommended tools
 
-These guides focus on tools you can use on Linux without a paid licence. Package links point to local installs where possible. Cluster access and storage depend on your site.
+These guides cover other tools we recommend for scientific modelling and HPC, with a focus on free options for Linux. Package links point to local installs where possible. Cluster access and storage depend on your site.
 
 | I want to… | Start here |
 | --- | --- |
