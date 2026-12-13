@@ -32,3 +32,7 @@ print(mass)
 ```
 
 For a moving mesh, use volumes from the same timestep as the densities. For an open domain, compare the mass change with the integrated net inflow and any internal sources.
+
+## Packages on PyPI
+
+[numpy](https://pypi.org/project/numpy/) · [scipy](https://pypi.org/project/scipy/) · [pint](https://pypi.org/project/pint/) · [periodictable](https://pypi.org/project/periodictable/)

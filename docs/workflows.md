@@ -16,3 +16,7 @@ For a fixed sweep of independent cases on Slurm, start with a job array. A workf
 Try three cases with a shared mesh and a final comparison plot. Interrupt one solve, resume the campaign, then change only the plotting code. Check which tasks ran again and whether the plot includes exactly the successful cases. A failed solve that leaves a partial output file is a useful way to find gaps in completion checks.
 
 Keep a manifest mapping each case ID to its inputs, software revision and output directory. For Slurm arrays, use the array task index to look up a row. Job start order can vary.
+
+## Packages on PyPI
+
+[snakemake](https://pypi.org/project/snakemake/) · [parsl](https://pypi.org/project/parsl/)

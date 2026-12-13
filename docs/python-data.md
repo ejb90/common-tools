@@ -37,3 +37,7 @@ Compare the returned IDs with the campaign manifest. A run that stopped before 1
 
 !!! tip "Check the weighting"
     On a nonuniform mesh, a mean over cells gives small and large cells equal influence. For a volume average, use cell volumes as weights and check that the field and weights refer to the same cells.
+
+## Packages on PyPI
+
+[polars](https://pypi.org/project/polars/) · [pyarrow](https://pypi.org/project/pyarrow/) · [h5py](https://pypi.org/project/h5py/) · [xarray](https://pypi.org/project/xarray/) · [dask](https://pypi.org/project/dask/)

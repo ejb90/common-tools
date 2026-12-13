@@ -10,3 +10,5 @@ Start with your cluster's own guide. Check where to run calculations, which acco
 | Investigate slow output | [NERSC I/O resources](https://docs.nersc.gov/performance/io/) | Measure time spent writing checkpoints and count files per rank before changing the storage layout. Filesystem tuning depends on the site. |
 
 See [workflow tools](workflows.md) for a comparison of arrays and workflow engines.
+
+For day-to-day decisions about login hosts, array limits and resource requests, see [How to be a good HPC user](etiquette.md).

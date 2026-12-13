@@ -45,7 +45,13 @@ nav:
   - Running simulations:
       - Campaign checklist: campaign.md
       - Workflow tools: workflows.md
+      - How to be a good HPC user: etiquette.md
       - HPC guides: hpc.md
+      - Performance profiling: profiling.md
+      - Numerical verification: verification.md
+  - Reproducibility:
+      - Reproducing a run: reproducibility.md
+      - Data archiving: archiving.md
   - Data and visualisation:
       - File formats: data.md
       - Python data tools: python-data.md

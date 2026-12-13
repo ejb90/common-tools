@@ -22,7 +22,7 @@ Plan a simulation campaign, inspect the results and compare runs. Start with one
 
 -   :material-graph-outline: **common-workflows**
 
-    Stage inputs, inspect a task graph and retry failed steps on Linux. Published as **Orchestrator**. Slurm support is experimental.
+    Stage inputs, inspect a task graph and retry failed steps on Linux. Published as **Orchestrator**. Slurm support is experimental. The repository has no declared licence, so check reuse terms before adopting it.
 
     [Quick start](https://github.com/ejb90/orchestrator#quick-start) · [Source](https://github.com/ejb90/orchestrator)
 
@@ -44,8 +44,13 @@ Each project can be used independently. To compare analysis results in common-qa
 
 ## Recommended tools
 
+These guides focus on tools you can use on Linux without a paid licence. Package links point to local installs where possible. Cluster access and storage depend on your site.
+
 | I want to… | Start here |
 | --- | --- |
+| Share a cluster responsibly | [How to be a good HPC user](etiquette.md) · [HPC guides](hpc.md) |
+| Find the bottleneck and check accuracy | [Performance profiling](profiling.md) · [Numerical verification](verification.md) |
+| Recreate a run after scratch is purged | [Reproducibility](reproducibility.md) · [Data archiving](archiving.md) |
 | Launch a sweep and handle failed jobs | [Workflow tools](workflows.md) · [HPC guides](hpc.md) |
 | Choose a storage layout and read a subset | [File formats](data.md) · [Python data tools](python-data.md) |
 | Calculate a quantity and inspect a field | [Scientific Python](python-science.md) · [Visualisation](visualisation.md) |

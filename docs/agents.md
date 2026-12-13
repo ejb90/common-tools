@@ -29,4 +29,4 @@ Adapt the paths, commands and conventions to your project before copying this ex
 
 ## Where to put it
 
-Keep shared guidance at the repository root. If a solver and a plotting package need different instructions, check how your agent discovers nested files. For example, [Codex documents its lookup order](https://developers.openai.com/codex/guides/agents-md/) from the project root to the working directory.
+Keep shared guidance at the repository root. If a solver and a plotting package need different instructions, check how your agent discovers nested files. Check which instructions apply when starting from the project root and from a subdirectory.
