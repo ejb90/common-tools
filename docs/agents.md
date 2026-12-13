@@ -29,4 +29,4 @@ Adapt the paths, commands and conventions to your project before copying this ex
 
 ## Where to put it
 
-Keep shared guidance at the repository root. If a solver and a plotting package need different instructions, check how your agent discovers nested files. Check which instructions apply when starting from the project root and from a subdirectory.
+Keep shared guidance at the repository root. If a solver and a plotting package need different instructions, check how your agent discovers nested files. See [LLMs and coding agents](llms.md) for a worked example using a diffusion solver.

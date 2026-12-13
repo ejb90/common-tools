@@ -57,6 +57,10 @@ nav:
       - Python data tools: python-data.md
       - Scientific Python: python-science.md
       - Visualisation: visualisation.md
+  - Research and writing:
+      - Finding papers: papers.md
+      - LLMs and coding agents: llms.md
+      - Scientific reports: reports.md
   - Development:
       - Editors and IDEs: editors.md
       - Package managers: packages.md

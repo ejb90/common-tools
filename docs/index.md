@@ -48,6 +48,8 @@ These guides focus on tools you can use on Linux without a paid licence. Package
 
 | I want to… | Start here |
 | --- | --- |
+| Find a benchmark and cite it in a report | [Finding papers](papers.md) · [Scientific reports](reports.md) |
+| Investigate solver code with a local model | [LLMs and coding agents](llms.md) · [Project instructions](agents.md) |
 | Share a cluster responsibly | [How to be a good HPC user](etiquette.md) · [HPC guides](hpc.md) |
 | Find the bottleneck and check accuracy | [Performance profiling](profiling.md) · [Numerical verification](verification.md) |
 | Recreate a run after scratch is purged | [Reproducibility](reproducibility.md) · [Data archiving](archiving.md) |
