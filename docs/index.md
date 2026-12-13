@@ -1,0 +1,53 @@
+---
+hide:
+  - toc
+---
+
+# common-tools
+
+Plan a simulation campaign, inspect the results and compare runs. Start with one of the four projects below or choose a guide for the task in front of you.
+
+[Plan a campaign](campaign.md){ .md-button .md-button--primary }
+[Choose a file format](data.md){ .md-button }
+
+## Common projects
+
+<div class="grid cards" markdown>
+
+-   :material-cube-outline: **common-models**
+
+    Define geometry, materials and assemblies. Save a recipe with units so you can rebuild the same model at a different resolution.
+
+    [Documentation](https://ejb90.github.io/common-models/) · [Source](https://github.com/ejb90/common-models)
+
+-   :material-graph-outline: **common-workflows**
+
+    Stage inputs, inspect a task graph and retry failed steps on Linux. Published as **Orchestrator**. Slurm support is experimental.
+
+    [Quick start](https://github.com/ejb90/orchestrator#quick-start) · [Source](https://github.com/ejb90/orchestrator)
+
+-   :material-chart-line: **common-analysis**
+
+    Read probe or material histories with your own parser, convert units and save selected time series in Parquet.
+
+    [Documentation](https://ejb90.github.io/common-analysis/) · [Source](https://github.com/ejb90/common-analysis)
+
+-   :material-compare-horizontal: **common-qa**
+
+    Track run metadata in DuckDB, compare metrics across versions and save a snapshot of a regression investigation.
+
+    [Documentation](https://ejb90.github.io/common-qa/) · [Source](https://github.com/ejb90/common-qa)
+
+</div>
+
+Each project can be used independently. To compare analysis results in common-qa, prepare a run record with the metrics you want to track.
+
+## Recommended tools
+
+| I want to… | Start here |
+| --- | --- |
+| Launch a sweep and handle failed jobs | [Workflow tools](workflows.md) · [HPC guides](hpc.md) |
+| Choose a storage layout and read a subset | [File formats](data.md) · [Python data tools](python-data.md) |
+| Calculate a quantity and inspect a field | [Scientific Python](python-science.md) · [Visualisation](visualisation.md) |
+| Set up a workstation or cluster environment | [Editors and IDEs](editors.md) · [Package managers](packages.md) |
+| Maintain code and deploy shared tools | [Coding tools](coding.md) · [AGENTS.md guidance](agents.md) |

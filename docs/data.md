@@ -1,0 +1,87 @@
+# Scientific data formats
+
+A single run might produce a JSON manifest, pressure fields in HDF5 and one row in a Parquet results table. That lets a colleague compare peak pressures without opening every field.
+
+| What are you saving? | Start with |
+| --- | --- |
+| Run settings and provenance | [JSON](#json) |
+| A small table for a colleague | [CSV](#csv) |
+| Metrics across many runs | [Parquet](#parquet) |
+| Mesh coordinates and field arrays in one file | [HDF5](#hdf5) |
+| Gridded fields with named coordinates | [NetCDF](#netcdf) |
+| Array subsets on object storage | [Zarr](#zarr) |
+| MPI output for live analysis | [ADIOS2](#adios2) |
+
+## JSON
+
+Use a [JSON](https://www.rfc-editor.org/rfc/rfc8259) manifest to record a run ID, solver revision, input checksums and nested boundary conditions.
+
+??? info "Pros and cons"
+
+    **Pros** — Small manifests are easy to inspect and compare in Git. Objects and lists preserve the structure of a case.
+
+    **Cons** — Large numeric arrays are expensive to parse. Standard JSON excludes NaN and infinity. Agree on how to record missing values and failed measurements.
+
+## CSV
+
+Send a [CSV](https://www.rfc-editor.org/rfc/rfc4180) file with columns such as `time_s` and `pressure_Pa` when a collaborator wants to plot a single probe in a spreadsheet.
+
+??? info "Pros and cons"
+
+    **Pros** — A text editor is enough to inspect the first rows. Most analysis tools can import a rectangular table.
+
+    **Cons** — Readers infer types and may turn case ID `0007` into `7`. Document the delimiter, units and missing-value convention.
+
+## Parquet
+
+Use [Apache Parquet](https://parquet.apache.org/docs/) for an ensemble summary when analysts frequently select a few metrics across many runs.
+
+??? info "Pros and cons"
+
+    **Pros** — Typed columns preserve the distinction between identifiers and measurements. Readers can skip unrequested columns.
+
+    **Cons** — Opening thousands of tiny files can dominate a query. Batch small results together and decide how to handle schema changes across solver versions.
+
+## HDF5
+
+Store mesh coordinates once and group field arrays by variable in [HDF5](https://docs.h5py.org/en/stable/mpi.html).
+
+??? info "Pros and cons"
+
+    **Pros** — One file can hold related arrays, groups and attributes. Parallel HDF5 supports writing a shared file from MPI ranks.
+
+    **Cons** — Parallel writes through h5py require MPI support in both h5py and HDF5. A custom layout needs a description of mesh connectivity and field locations for visualisation tools.
+
+## NetCDF
+
+Use [NetCDF](https://docs.unidata.ucar.edu/netcdf-c/current/) to exchange temperature fields indexed by time, altitude, latitude and longitude.
+
+??? info "Pros and cons"
+
+    **Pros** — Named dimensions and coordinate variables help readers interpret axes and reuse grids across variables.
+
+    **Cons** — Teams still need to agree on units, coordinate conventions and missing values. Check that the receiving software supports the chosen NetCDF variant.
+
+## Zarr
+
+Use [Zarr](https://zarr.readthedocs.io/en/stable/) when collaborators need selected regions of a large array on object storage.
+
+??? info "Pros and cons"
+
+    **Pros** — Readers can retrieve and decompress just the chunks that overlap a requested region.
+
+    **Cons** — Many small chunks can put pressure on shared filesystem metadata services. Large chunks can make a single probe read expensive.
+
+## ADIOS2
+
+Consider [ADIOS2](https://adios2.readthedocs.io/en/latest/) when an MPI solver needs to feed a live analysis process. It is an I/O library with a choice of file formats and streaming engines.
+
+??? info "Pros and cons"
+
+    **Pros** — A solver can use the same programming model for file output and streaming.
+
+    **Cons** — Both writer and reader need integration work. For streaming, decide whether the solver can wait if analysis falls behind.
+
+## Choosing a chunk shape
+
+For a field indexed by `(time, z, y, x)`, compare reading one full timestep with reading one probe over all timesteps. A layout that serves the first request efficiently may read a whole spatial block for each probe value. If probes dominate the analysis, consider saving their histories separately.

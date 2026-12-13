@@ -1,0 +1,13 @@
+[project]
+name = "common-tools"
+version = "0.1.0"
+description = "Documentation for scientific modelling and HPC tools"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "mkdocs>=1.6,<2",
+    "mkdocs-material>=9.8,<10",
+]
+
+[tool.uv]
+package = false
