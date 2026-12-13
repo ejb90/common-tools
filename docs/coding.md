@@ -21,9 +21,3 @@
 ## A useful first numerical check
 
 Pick a tiny case with a known answer. For a conservative transport solver in a closed domain, compare total mass before and after a few steps. Document the units and justify the tolerance. This check can catch a conservation error even when the plot looks plausible.
-
-## Packages on PyPI
-
-Install module-manager using the distribution name `env-module-manager`.
-
-[ruff](https://pypi.org/project/ruff/) · [pytest](https://pypi.org/project/pytest/) · [pytest-regressions](https://pypi.org/project/pytest-regressions/) · [ty](https://pypi.org/project/ty/) · [mypy](https://pypi.org/project/mypy/) · [gitconductor](https://pypi.org/project/gitconductor/) · [env-module-manager](https://pypi.org/project/env-module-manager/)
