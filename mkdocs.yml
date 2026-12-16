@@ -45,7 +45,6 @@ site_url: https://ejb90.github.io/common-tools/
 dev_addr: 127.0.0.1:8017
 nav:
   - Home: index.md
-  - Contributing: contributing.md
   - Running simulations:
       - Campaign checklist: campaign.md
       - Workflow tools: workflows.md
@@ -73,6 +72,8 @@ nav:
       - Coding tools: coding.md
       - CI best practices: ci.md
       - AGENTS.md guidance: agents.md
+  - Contributing: contributing.md
+
 plugins:
   - search
 markdown_extensions:
