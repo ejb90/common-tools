@@ -7,8 +7,8 @@ Use a language model to trace a calculation across source files, explain a compi
 | Tool | When to use it | Getting started |
 | --- | --- | --- |
 | [Ollama](https://docs.ollama.com/linux) | Run a model on your workstation for a short question about an equation or log extract. | Try `ollama run qwen3:8b` if the [model](https://ollama.com/library/qwen3:8b) fits your machine. The first run downloads the weights. |
-| [OpenCode](https://opencode.ai/docs/providers/) | Follow an input parameter from a case file through the reader to the solver. | From the checkout, use [`ollama launch opencode`](https://docs.ollama.com/integrations/opencode) and select a local coding model. |
-| [Codex CLI](https://developers.openai.com/codex/cli/reference/) | Review a proposed change, inspect a diff or work through a small reproducer in the terminal. | Use [`ollama launch codex`](https://docs.ollama.com/integrations/codex) or run `codex --oss --local-provider ollama` with a suitable installed model. |
+| [OpenCode](https://opencode.ai/) | Follow an input parameter from a case file through the reader to the solver. | From the checkout, use [`ollama launch opencode`](https://docs.ollama.com/integrations/opencode) and select a local coding model. |
+| [Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli) | Review a proposed change, inspect a diff or work through a small reproducer in the terminal. | Use [`ollama launch codex`](https://docs.ollama.com/integrations/codex) or run `codex --oss --local-provider ollama` with a suitable installed model. |
 
 The local route uses your own CPU or GPU and needs no paid inference service. Choose a downloaded model with tool support for agent tasks. Hosted models can incur charges. Check the selected provider and any external tools before sharing unpublished inputs. On a cluster, use an approved compute allocation for inference.
 

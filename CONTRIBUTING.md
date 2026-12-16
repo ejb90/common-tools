@@ -1,6 +1,6 @@
 # Contributing
 
-The Common Tools suite includes [common-tools](https://ejb90.github.io/common-tools/) · [common-analysis](https://ejb90.github.io/common-analysis/) · [common-models](https://ejb90.github.io/common-models/) · [common-qa](https://ejb90.github.io/common-qa/) · [common-workflows](https://ejb90.github.io/common-workflows/). Each repository can be developed independently.
+The Common Tools suite includes [common-tools](https://ejb90.github.io/common-tools/) · [common-analysis](https://ejb90.github.io/common-analysis/) · [common-models](https://ejb90.github.io/common-models/) · [common-qa](https://ejb90.github.io/common-qa/) · [common-workflows](https://github.com/ejb90/common-workflows). Each repository can be developed independently.
 
 ## Getting started
 
