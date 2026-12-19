@@ -17,7 +17,7 @@ Stage a self-contained directory. Replace links to scratch files with copies of 
 | Uncompressed `.tar` | Bundling many files, especially compressed arrays or images | Saves directory entries but uses roughly the original space |
 | `.tar.zst` | Large collections of logs, text decks and compressible fields | Requires [Zstandard](https://github.com/meta/zstd) on the recovery host |
 | `.tar.gz` | Sharing with Linux systems where gzip is already installed | Compression can be slow for large campaigns |
-| [BagIt](https://www.rfc-editor.org/rfc/rfc8493) | A repository or collaborator wants a standard directory structure and manifests | Adds packaging conventions and needs separate compression if required |
+| [BagIt](https://www.rfc-editor.org/info/rfc8493/) | A repository or collaborator wants a standard directory structure and manifests | Adds packaging conventions and needs separate compression if required |
 
 For a multi-terabyte campaign, group files by the unit you expect to restore, such as a case or a checkpoint interval. Retrieving one case from a single compressed campaign archive can require reading most of it.
 

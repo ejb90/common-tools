@@ -1,13 +1,44 @@
+<p align="center">
+  <img src="docs/assets/logo.svg" width="72" height="72" alt="common-tools logo">
+</p>
+
 # common-tools
 
-[Read the scientific modelling and HPC guide](https://ejb90.github.io/common-tools/) or browse the [project directory](docs/index.md).
+[![Documentation](https://github.com/ejb90/common-tools/actions/workflows/pages.yml/badge.svg)](https://ejb90.github.io/common-tools/)
 
-## Preview and build
+This repository builds the Common Tools documentation hub for scientific modelling and HPC. It brings the suite together with practical guides to simulations, reproducibility, research and development.
 
-With [uv](https://docs.astral.sh/uv/) installed, run `uv run --locked mkdocs serve` and open <http://127.0.0.1:8017/>. Use `uv run --locked mkdocs build --strict` for a static site in `site/`.
+Part of the [Common Tools suite](https://ejb90.github.io/common-tools/).
+
+## Quick start
+
+Install [uv](https://docs.astral.sh/uv/) and use Python 3.14.
+
+```sh
+uv sync --locked
+uv run --locked mkdocs serve
+```
+
+Open <http://127.0.0.1:8017/> to preview the site.
+
+## Documentation
+
+[Read the documentation](https://ejb90.github.io/common-tools/)
+
+[Project directory](https://ejb90.github.io/common-tools/) · [HPC guides](https://ejb90.github.io/common-tools/hpc/)
+
+## Development
+
+Run the documentation build and checks from the repository root.
+
+```sh
+uv run --locked mkdocs build --strict
+```
 
 ## Contributing
 
-Edit the Markdown in `docs/` and register new pages in `mkdocs.yml`. Give each recommendation a modelling use case, a link to upstream documentation and one practical limitation. The guide builds independently of the project checkouts.
+See the [contributing guide](CONTRIBUTING.md).
 
-[GitHub Actions](.github/workflows/pages.yml) builds pull requests and publishes successful builds from `main` to GitHub Pages.
+## Licence
+
+No licence is currently declared.

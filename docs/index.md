@@ -5,6 +5,8 @@ hide:
 
 # common-tools
 
+Part of the Common Tools suite. [common-tools](https://ejb90.github.io/common-tools/) · [common-analysis](https://ejb90.github.io/common-analysis/) · [common-models](https://ejb90.github.io/common-models/) · [common-qa](https://ejb90.github.io/common-qa/) · [common-workflows](https://github.com/ejb90/common-workflows)
+
 Plan a simulation campaign, inspect the results and compare runs. Start with one of the four projects below or choose a guide for the task in front of you.
 
 [Plan a campaign](campaign.md){ .md-button .md-button--primary }
@@ -24,9 +26,9 @@ The Common Tools project maintains these four tools for building models, running
 
 -   :material-graph-outline: **common-workflows**
 
-    Stage inputs, inspect a task graph and retry failed steps on Linux. Published as **Orchestrator**. Slurm support is experimental. The repository has no declared licence, so check reuse terms before adopting it.
+    Stage inputs, inspect a task graph and recover workflows on macOS or Linux. Slurm support is experimental. The repository has no declared licence, so check reuse terms before adopting it.
 
-    [Quick start](https://github.com/ejb90/orchestrator#quick-start) · [Source](https://github.com/ejb90/orchestrator)
+    [Quick start](https://github.com/ejb90/common-workflows/blob/main/docs/quickstart.md) · [Source](https://github.com/ejb90/common-workflows)
 
 -   :material-chart-line: **common-analysis**
 

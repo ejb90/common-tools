@@ -6,7 +6,7 @@ Expand a format to see where it works well and what can go wrong.
 
 ??? info "JSON · Run settings and provenance"
 
-    Use a [JSON](https://www.rfc-editor.org/rfc/rfc8259) manifest to record a run ID, solver revision, input checksums and nested boundary conditions.
+    Use a [JSON](https://www.rfc-editor.org/info/rfc8259/) manifest to record a run ID, solver revision, input checksums and nested boundary conditions.
 
     **Pros** — Small manifests are easy to inspect and compare in Git. Objects and lists preserve the structure of a case.
 
@@ -14,7 +14,7 @@ Expand a format to see where it works well and what can go wrong.
 
 ??? info "CSV · A small table for a colleague"
 
-    Send a [CSV](https://www.rfc-editor.org/rfc/rfc4180) file with columns such as `time_s` and `pressure_Pa` when a collaborator wants to plot a single probe in a spreadsheet.
+    Send a [CSV](https://www.rfc-editor.org/info/rfc4180/) file with columns such as `time_s` and `pressure_Pa` when a collaborator wants to plot a single probe in a spreadsheet.
 
     **Pros** — A text editor is enough to inspect the first rows. Most analysis tools can import a rectangular table.
 
