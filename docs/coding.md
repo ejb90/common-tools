@@ -6,7 +6,6 @@
 - [pytest](https://docs.pytest.org/en/stable/) — automated testing
 - [pytest-regressions](https://pytest-regressions.readthedocs.io/en/latest/) — comparing outputs against saved reference data
 - [ty](https://docs.astral.sh/ty/) — static type checking
-- [mypy](https://mypy.readthedocs.io/en/stable/) — static type checking
 
 ## Repositories and deployment
 
