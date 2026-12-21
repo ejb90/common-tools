@@ -13,7 +13,7 @@ dependencies = [
 package = false
 
 [dependency-groups]
-dev = ["ruff>=0.14,<1", "ty>=1.1,<2"]
+dev = ["ruff>=0.14,<1", "ty>=1.1,<2", "pytest>=8,<10", "pytest-cov>=7,<8"]
 
 [tool.ruff]
 # Infer the Python target from each project's requires-python.
@@ -39,3 +39,7 @@ possibly-missing-import = "error"
 possibly-unresolved-reference = "error"
 unsound-assignment = "error"
 unsupported-dynamic-base = "error"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

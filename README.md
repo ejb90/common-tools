@@ -4,6 +4,7 @@
 
 # common-tools
 
+[![Tests and coverage](https://github.com/ejb90/common-tools/actions/workflows/test.yml/badge.svg)](https://github.com/ejb90/common-tools/actions/workflows/test.yml)
 [![Documentation](https://github.com/ejb90/common-tools/actions/workflows/pages.yml/badge.svg)](https://ejb90.github.io/common-tools/)
 
 This repository builds the Common Tools documentation hub for scientific modelling and HPC. It brings the suite together with practical guides to simulations, reproducibility, research and development.
