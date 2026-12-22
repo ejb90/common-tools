@@ -48,6 +48,7 @@ nav:
   - Running simulations:
       - Campaign checklist: campaign.md
       - Workflow tools: workflows.md
+      - Deploy a model baseline: model-baseline.md
       - How to be a good HPC user: etiquette.md
       - Useful Slurm commands: slurm.md
       - Useful Bash commands: bash.md

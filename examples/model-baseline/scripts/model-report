@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+awk '
+    NR == 1 && /^[0-9]+$/ { cells = $1; next }
+    { invalid = 1 }
+    END {
+        if (NR != 1 || invalid || cells <= 0) exit 1
+        printf "%.0f\n", 2 * cells
+    }
+' "$1"
