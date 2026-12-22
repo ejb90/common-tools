@@ -11,6 +11,50 @@ cell count. A separate reporting task invokes the project helper
 `model-report` and writes twice that count. The comparison runs after both
 models have succeeded and reads their declared reports.
 
+## The example files
+
+The [complete example](https://github.com/ejb90/common-tools/tree/main/examples/model-baseline)
+uses this layout. Each model directory holds its definition and the input
+that the solver reads from `CW_MODEL_INPUTS`.
+
+```text
+model-baseline/
+├── deploy-env.toml
+├── workflow.yaml
+├── models/
+│   ├── baseline/
+│   │   ├── model.yaml
+│   │   └── cells.txt
+│   └── fine/
+│       ├── model.yaml
+│       └── cells.txt
+└── scripts/
+    ├── model-report
+    └── run-baseline
+```
+
+=== "Baseline model"
+
+    ```yaml title="models/baseline/model.yaml"
+    --8<-- "examples/model-baseline/models/baseline/model.yaml"
+    ```
+
+    ```text title="models/baseline/cells.txt"
+    --8<-- "examples/model-baseline/models/baseline/cells.txt"
+    ```
+
+=== "Fine model"
+
+    ```yaml title="models/fine/model.yaml"
+    --8<-- "examples/model-baseline/models/fine/model.yaml"
+    ```
+
+    ```text title="models/fine/cells.txt"
+    --8<-- "examples/model-baseline/models/fine/cells.txt"
+    ```
+
+## The suite and reporting tasks
+
 ```yaml title="workflow.yaml"
 --8<-- "examples/model-baseline/workflow.yaml"
 ```
@@ -27,6 +71,24 @@ settings such as scheduler parameters in a later YAML layer, for example
 `run-baseline /shared/config/site.yaml --dry-run`. YAML mappings merge and
 command lists are replaced, so include the full command list when overriding one.
 See the [common-workflows YAML guide](https://ejb90.github.io/common-workflows/examples/yaml/).
+
+### Project scripts
+
+The report validates that the solver produced a single positive cell
+count. The launcher finds the workflow specification and passes any extra
+arguments to `common-workflows conduct`.
+
+=== "Report"
+
+    ```bash title="scripts/model-report"
+    --8<-- "examples/model-baseline/scripts/model-report"
+    ```
+
+=== "Launcher"
+
+    ```bash title="scripts/run-baseline"
+    --8<-- "examples/model-baseline/scripts/run-baseline"
+    ```
 
 ## Run locally
 
