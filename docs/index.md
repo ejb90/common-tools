@@ -23,7 +23,7 @@ The Common Tools project maintains these four tools for building models, running
 
     Stage inputs, inspect a task graph and recover workflows on macOS or Linux. Slurm support is experimental. The repository has no declared licence, so check reuse terms before adopting it.
 
-    [Documentation start](https://ejb90.github.io/common-workflows/) · [Source](https://github.com/ejb90/common-workflows)
+    [Documentation](https://ejb90.github.io/common-workflows/) · [Source](https://github.com/ejb90/common-workflows)
 
 -   :material-chart-line: **common-analysis**
 

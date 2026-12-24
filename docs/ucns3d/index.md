@@ -1,5 +1,12 @@
 # UCNS3D single-bubble example
 
+This example is a worked showcase of the Common Tools suite. It follows a
+simulation campaign from model selection and input preparation through
+workflow execution, archiving, analysis and QA. The stages demonstrate how
+the tools exchange data and preserve the evidence needed to inspect and
+compare runs. The synthetic mode lets you explore the interfaces without a
+UCNS3D installation.
+
 The [complete example](https://github.com/ejb90/common-tools/tree/main/examples/ucns3d-single-bubble)
 runs six two-dimensional cylindrical bubble cases, combining helium or krypton
 with radii of 0.25, 0.50 and 0.75 mm. It adapts the CFD9 case-407 input

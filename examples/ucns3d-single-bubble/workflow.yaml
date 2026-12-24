@@ -11,7 +11,7 @@ archives:
     # A directory match keeps its descendants.
     include: [inputs, raw, analysis, qa, "*.json", "*.html"]
     # Exclusions win. ** spans zero or more levels, so skip duplicate QA HTML reports.
-    exclude: ["qa/**/*.html", "**/__pycache__", "**/*.pyc"]
+    exclude: ["**/__pycache__", "**/*.pyc", "**/*.vtu"]
 
 workflows:
   bubble:
