@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "${MODEL_BASELINE_ROOT:?Load the model-baseline module or set MODEL_BASELINE_ROOT}"
-exec common-workflows conduct "${MODEL_BASELINE_ROOT}/workflow.yaml" "$@"
