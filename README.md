@@ -9,6 +9,10 @@
 
 This repository builds the Common Tools documentation hub for scientific modelling and HPC. It brings the suite together with practical guides to simulations, reproducibility, research and development.
 
+The [UCNS3D single-bubble example](examples/ucns3d-single-bubble/README.md) connects
+workflow execution, archiving, analysis storage and QA ingestion, with equivalent
+Python and YAML specifications and a synthetic integration mode.
+
 Part of the [Common Tools suite](https://ejb90.github.io/common-tools/).
 
 ## Quick start

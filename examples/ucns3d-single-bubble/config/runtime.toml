@@ -1,0 +1,7 @@
+mode = "real"
+profile = "scientific"
+# Executable must be resolvable on the execution node. Prefer an absolute path.
+executable = "ucns3d_p"
+launcher = [] # For example ["mpiexec", "-n", "4"] or ["srun"]. No shell evaluation.
+version = "unlabelled-build" # Set to a meaningful solver/build comparison label.
+wall_clock_limit = 259200

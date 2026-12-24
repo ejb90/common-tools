@@ -1,0 +1,7 @@
+name: he_0.25
+description: Single cylindrical helium bubble of radius 0.25 mm in air.
+tags: [sbi, single-bubble, helium, cylindrical-2d]
+material: helium
+radius_mm: 0.25
+ambient_material: air
+geometry: cylindrical-2d

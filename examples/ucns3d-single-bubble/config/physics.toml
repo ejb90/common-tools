@@ -1,0 +1,38 @@
+# SI values; adapted from CFD9 b3bac43, air_gas_single_bubble_driver.py.
+pressure = 101325.0
+shock_mach = 1.22
+shock_position_x = -0.00125
+reference_length = 0.001
+final_time = 0.000012
+output_interval = 0.0000001
+cells_per_reference_diameter = 80
+cfl = 0.2
+reynolds_number = 1e12
+buffer_factor = 2.0
+pressure_field = "pressure"
+fraction_field = "volume_fraction2"
+time_tolerance = 1e-10
+fraction_tolerance = 1e-8
+target_center = [0.002, 0.0]
+target_radius = 0.0005
+
+[domain]
+xmin = -0.003
+xmax = 0.005
+ymin = -0.0025
+ymax = 0.0025
+refined_xmin = -0.0015
+refined_xmax = 0.0035
+
+[air]
+gamma = 1.4
+density = 1.198
+sound_speed = 344.0
+
+[materials.helium]
+gamma = 1.6666666666666667
+density = 0.164
+
+[materials.krypton]
+gamma = 1.6666666666666667
+density = 3.74

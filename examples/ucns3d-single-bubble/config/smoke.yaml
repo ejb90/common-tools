@@ -1,0 +1,3 @@
+# Paths substituted into workflow.yaml inputs remain relative to workflow.yaml.
+cfg:
+  runtime: config/synthetic.toml

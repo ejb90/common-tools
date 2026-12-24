@@ -1,0 +1,84 @@
+# Equivalent to workflow.py:build(); all input paths are relative to this file.
+# The smoke layer overrides the runtime config. Task commands use the submitting venv.
+cfg:
+  runtime: config/runtime.toml
+  venv_home: {$env: VIRTUAL_ENV}
+
+archives:
+  backup:
+    destination: archives
+    # Keep verified outputs matching any include pattern, relative to the task workspace.
+    # A directory match keeps its descendants.
+    include: [inputs, raw, analysis, qa, "*.json", "*.html"]
+    # Exclusions win. ** spans zero or more levels, so skip duplicate QA HTML reports.
+    exclude: ["qa/**/*.html", "**/__pycache__", "**/*.pyc"]
+
+workflows:
+  bubble:
+    tasks:
+      - name: prepare
+        inputs:
+          # Glob matches keep their basenames, so stage support modules separately.
+          # Quoted octal permissions apply to each staged copy.
+          - &scripts {source: "scripts/*.py", glob: true, destination: scripts, permissions: "0644"}
+          - &support {source: "scripts/support/*.py", glob: true, destination: scripts/support, permissions: "0644"}
+          - {source: config/physics.toml, destination: physics.toml}
+          - {source: '{{ cfg.runtime }}', destination: runtime.toml}
+        commands:
+          - 'source {{ cfg.venv_home | shquote }}/bin/activate'
+          - python scripts/prepare_case.py --from-workflow
+        outputs: [{path: inputs, kind: directory}]
+        archive: backup
+      - name: solve
+        inputs:
+          - *scripts
+          - *support
+          - {source: config/physics.toml, destination: physics.toml}
+          - {source: '{{ cfg.runtime }}', destination: runtime.toml}
+          # Stage the verified inputs from this case's prepare task.
+          - {producer: bubble/prepare, source: inputs, destination: inputs}
+        commands:
+          - 'source {{ cfg.venv_home | shquote }}/bin/activate'
+          - python scripts/run_ucns3d.py
+        outputs: [{path: raw, kind: directory}]
+        archive: backup
+      - name: analyse
+        inputs:
+          - *scripts
+          - *support
+          - {source: config/physics.toml, destination: physics.toml}
+          - {source: '{{ cfg.runtime }}', destination: runtime.toml}
+          # Stage the solver output from the same case.
+          - {producer: bubble/solve, source: raw, destination: raw}
+        commands:
+          - 'source {{ cfg.venv_home | shquote }}/bin/activate'
+          - python scripts/analyse.py
+        outputs:
+          - {path: analysis, kind: directory}
+          - {path: qa, kind: directory}
+          - {path: summary.json}
+          - {path: report.html}
+        archive: backup
+        # Publish the analysis and QA bundles for collection.
+        result:
+          name: sbi-analysis
+          include_inputs: false
+          artifacts: {analysis: analysis, qa: qa}
+
+# Run one case per material and radius combination, with up to two in flight.
+parameter_space:
+  name: sbi
+  template: bubble
+  max_parallel: 2
+  result_store: results
+  axes:
+    material: {values: [helium, krypton]}
+    radius_mm: {values: [0.25, 0.5, 0.75]}
+
+# Model catalogue alternative: comment out parameter_space above, then uncomment.
+# suite:
+#   name: sbi
+#   workflow: bubble
+#   directories: [models]
+#   max_parallel: 2
+#   result_store: results

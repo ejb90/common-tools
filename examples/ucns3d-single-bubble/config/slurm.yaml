@@ -1,0 +1,15 @@
+# Template only: replace account/partition and verify site limits before use.
+# Uses one uniform allocation for all three steps to keep the override small.
+schedulers:
+  compute:
+    backend: slurm
+    account: CHANGE_ME
+    partition: CHANGE_ME
+    nodes: 1
+    ntasks: 4
+    ntasks_per_node: 4
+    cpus_per_task: 1
+    wallclock: 259500
+    array: false
+parameter_space:
+  scheduler: compute

@@ -1,0 +1,7 @@
+name: kr_0.25
+description: Single cylindrical krypton bubble of radius 0.25 mm in air.
+tags: [sbi, single-bubble, krypton, cylindrical-2d]
+material: krypton
+radius_mm: 0.25
+ambient_material: air
+geometry: cylindrical-2d

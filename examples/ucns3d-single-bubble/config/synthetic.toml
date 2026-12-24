@@ -1,0 +1,7 @@
+mode = "synthetic"
+profile = "smoke"
+version = "synthetic-v1"
+cells_per_reference_diameter = 8
+final_time = 0.0000003
+output_interval = 0.0000001
+wall_clock_limit = 60
