@@ -39,6 +39,8 @@ The Common Tools project maintains these four tools for building models, running
 
 </div>
 
+See the [UCNS3D example](ucns3d/index.md) for a walkthrough of the workflow, analysis and QA interfaces.
+
 Each project can be used independently. To compare analysis results in common-qa, prepare a run record with the metrics you want to track.
 
 ## Recommended tools

@@ -48,13 +48,17 @@ nav:
   - Running simulations:
       - Campaign checklist: campaign.md
       - Workflow tools: workflows.md
-      - Run the UCNS3D model suite: model-baseline.md
       - How to be a good HPC user: etiquette.md
       - Useful Slurm commands: slurm.md
       - Useful Bash commands: bash.md
       - HPC guides: hpc.md
       - Performance profiling: profiling.md
       - Numerical verification: verification.md
+  - UCNS3D example:
+      - Overview: ucns3d/index.md
+      - common-workflows: ucns3d/workflows.md
+      - common-analysis: ucns3d/analysis.md
+      - common-qa and export: ucns3d/qa.md
   - Reproducibility:
       - Reproducing a run: reproducibility.md
       - Data archiving: archiving.md
