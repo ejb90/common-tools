@@ -1,0 +1,10 @@
+# [Citation key] — [short title] (private)
+
+- **Reference** — Authors, title, year and DOI or local catalogue identifier.
+- **Question addressed** —
+- **Method, assumptions and regime** —
+- **Key evidence** — Include page, equation, table or figure references.
+- **Relevance and limitations** —
+
+Keep stable citation keys in the project's `references.bib`. Export BibTeX from
+a local Zotero library if available, or maintain the file by hand.

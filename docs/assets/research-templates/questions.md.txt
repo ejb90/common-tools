@@ -1,0 +1,8 @@
+# Research questions
+
+## [Question ID and title]
+
+- **Question** — What physical or numerical effect are we investigating?
+- **Scope** — Which regimes, assumptions and units apply?
+- **Evidence needed** — Which measurements, comparisons or convergence checks would answer it?
+- **Status** — Open, under investigation or resolved. Link to the supporting evidence.

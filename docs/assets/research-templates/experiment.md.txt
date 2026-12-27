@@ -1,0 +1,12 @@
+# [Experiment ID] — [purpose]
+
+- **Question and success criteria** —
+- **Code revisions and environment** — Solver commit, compiler, flags, runtime and analysis dependencies.
+- **Inputs** — Mesh, datasets and material-data identifiers and versions.
+- **Configuration** — Parameters, units, boundary conditions and configuration reference.
+- **Execution** — Command or workflow reference, run date and scheduler job ID if applicable.
+- **Outputs** — External run identifier, output inventory and relevant checksums.
+- **Assessment** — Validation checks, failures, uncertainty and follow-up.
+
+Use stable storage identifiers in the shared record. Keep machine-specific mount
+paths in local configuration.

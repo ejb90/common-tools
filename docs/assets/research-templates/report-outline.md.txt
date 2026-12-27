@@ -1,0 +1,14 @@
+# [Technical report title]
+
+1. **Objective** — Physical question, scope and expected contribution.
+2. **Method** — Model assumptions, units, numerical setup and analysis procedure.
+3. **Verification** — Benchmarks, convergence and sensitivity checks.
+4. **Results** — Figures, tables and traceable run and dataset identifiers.
+5. **Discussion** — Interpretation, uncertainty and limitations.
+6. **Conclusions** — Findings supported by the evidence and open questions.
+7. **References** — Cite stable keys from `references.bib`.
+
+For a LaTeX report, keep the source under `reports/` and reference reviewed
+figures by relative path. With a locally installed TeX distribution, run
+`latexmk -pdf -outdir=build report.tex` from the report directory. Keep generated
+build files outside version control.

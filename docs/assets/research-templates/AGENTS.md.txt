@@ -1,0 +1,22 @@
+# Research instructions for [project name]
+
+- Read `README.md`, `docs/questions.md` and `SETUP.md` before substantial work.
+  Read private `state.md` and the latest checkpoint only if the researcher has
+  granted access. Use the experiment records to locate run evidence.
+- Distinguish observations, hypotheses, interpretations and validated conclusions.
+  Preserve uncertainty, failed approaches and contradictory evidence. Never
+  invent results or citations. Trace quantitative claims to inputs, methods and
+  outputs, and record assumptions and units.
+- Reuse existing Common Tools functionality where appropriate. Keep reusable
+  calculations in Python modules and use notebooks for exploration. Record input
+  identifiers, parameters, software revisions and generated outputs. Preserve raw
+  simulation data and write derived data separately.
+- Keep the private journal chronological and concise. Update `state.md` at
+  meaningful checkpoints and link to details rather than duplicating them.
+  Preserve the original observations when interpretations change.
+- Keep private notes and local paths out of shared files, logs, issues and merge
+  requests. Ask the researcher to select the material and approve the proposed
+  shared text before writing it into shared documentation.
+- Summarise from evidence and flag changes to scientific conclusions for review.
+  Ask before destructive or external actions, including submitting HPC jobs,
+  pushing commits or publishing content.

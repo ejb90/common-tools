@@ -1,0 +1,15 @@
+# YYYY-MM-DD HH:MM TZ — [question or topic] (private)
+
+- **Work performed** —
+- **Observations and supporting evidence** —
+- **Hypotheses, interpretations and uncertainty** —
+- **Experiments, datasets, figures and scripts** —
+- **Decisions made** —
+- **Unresolved questions** —
+- **Suggested next steps** —
+
+## Optional machine-collected context
+
+[Record Git revision and status or relevant file changes. Keep these separate
+from scientific observations. Mark any assistant-written summary as a draft for
+researcher review. Supply session notes manually when the assistant cannot see them.]

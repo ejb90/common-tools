@@ -1,0 +1,23 @@
+# [Technical finding]
+
+## Question and scope
+
+[State the research question, physical regime and assumptions.]
+
+## Method and evidence
+
+[Link to reviewed scripts, experiment records and dataset identifiers. Record
+units, relevant parameters, numerical checks and references.]
+
+## Finding and limitations
+
+[State what the evidence supports, including uncertainty, exceptions and open
+questions.]
+
+## Reproduction
+
+[Give commands and expected outputs with the software revisions and data versions.]
+
+Before saving a draft into shared `docs/`, have the researcher review its exact
+text and verify that citations and evidence are shareable. Handle commits, merge
+requests and publication separately.

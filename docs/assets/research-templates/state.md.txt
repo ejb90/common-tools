@@ -1,0 +1,7 @@
+# Current research state (private)
+
+- **Active question** —
+- **Current evidence and uncertainty** —
+- **Next concrete step** —
+- **Blockers or decisions needed** —
+- **Latest checkpoint** —

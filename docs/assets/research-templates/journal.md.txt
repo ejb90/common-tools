@@ -1,0 +1,8 @@
+# YYYY-MM-DD — [session topic] (private)
+
+- **Work performed** —
+- **Observations and evidence** —
+- **Hypotheses or interpretations** —
+- **Follow-up** —
+
+Link to experiment records and checkpoints instead of copying them.

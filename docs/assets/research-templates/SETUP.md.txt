@@ -1,0 +1,19 @@
+# Local setup
+
+1. Clone or initialise the shared repository in `project/`. Open that
+   directory in VS Code or your assistant. Keep the private notebook in a
+   separate directory outside the repository and grant access only when needed.
+   Check that the workspace parent, notebook and data paths are outside any
+   enclosing Git worktree. A private notebook can have its own local Git repository.
+2. Record the required Python version, compiler and solver versions, and cluster
+   modules here. Use the site's approved offline wheels or modules to install
+   the pinned analysis dependencies. Record the exact install and analysis commands.
+3. Resolve dataset and run identifiers to local paths using shell variables or
+   local configuration held outside the shared repository. Keep raw inputs
+   read-only. Write derived datasets and solver outputs to external storage.
+4. Record the local smoke-check command and its expected output here. For HPC,
+   use the project-approved workflow or Slurm submission procedure and record
+   the exact configuration with the experiment.
+5. Review `git status --short` and `git diff --cached` before committing.
+   Keep private notes, local paths, credentials and large files out of the
+   shared repository. Review shared findings before any GitLab publication.
