@@ -46,6 +46,7 @@ junit.xml
 htmlcov/
 /site/
 docs/_build/
+misc/*.pdf
 
 # Local analysis and workflow output
 /processed/
