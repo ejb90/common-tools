@@ -1,15 +1,15 @@
 # Numerical verification
 
-Start with a case whose answer you can calculate independently. Verification checks how accurately the implementation solves the chosen equations. Validation asks how well those equations represent experimental observations.
+Numerical verification measures how accurately a solver implements its equations. Validation assesses whether the equations represent the physical system. This page demonstrates a diffusion check and a regression test.
 
 ## Check a diffusion solver
 
-Consider the dimensionless heat equation `u_t = u_xx` on `0 ≤ x ≤ 1`. Fix both ends at zero and initialise `u(x, 0) = sin(πx)`. The exact solution is `u(x, t) = exp(-π²t) sin(πx)`. The decaying amplitude makes sign mistakes easy to spot.
+For the dimensionless heat equation `u_t = u_xx` on `0 ≤ x ≤ 1`, set both boundaries to zero and initialise `u(x, 0) = sin(πx)`. The exact solution is `u(x, t) = exp(-π²t) sin(πx)`.
 
-1. Run to the same physical time, for example `t = 0.05`, with 32, 64 and 128 equal intervals.
+1. Run to the same physical time, such as `t = 0.05`, with 32, 64 and 128 equal intervals.
 2. Compare the numerical field with the exact solution at matching positions. For a cell-average scheme, integrate the exact solution over each cell before comparing.
-3. Record the maximum absolute error over the grid. Reduce the timestep and tighten iterative tolerances until those changes have little effect on the spatial error. Respect the scheme's stability limit on every mesh.
-4. Estimate the observed order for each adjacent pair with `p = log₂(error_coarse / error_fine)`. This formula assumes a halving of the grid spacing and nonzero errors measured against the exact solution.
+3. Record the maximum absolute error. Reduce timestep and iterative tolerances until they have little effect on spatial error. Respect the scheme's stability limit on each mesh.
+4. Estimate observed order for each adjacent pair with `p = log₂(error_coarse / error_fine)`. This assumes halved grid spacing and nonzero errors against the exact solution.
 
 | Intervals | Illustrative maximum error | Observed order |
 | ---: | ---: | ---: |
@@ -17,13 +17,13 @@ Consider the dimensionless heat equation `u_t = u_xx` on `0 ≤ x ≤ 1`. Fix bo
 | 64 | 0.0001 | 2.0 |
 | 128 | 0.000025 | 2.0 |
 
-These example numbers show the fourfold error reduction expected from a second-order method in its asymptotic range. If the order changes substantially between pairs, investigate the boundary treatment, timestep and solver residual before drawing conclusions. [NASA's grid convergence guide](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html) also covers studies without an exact solution.
+The values show the fourfold error reduction expected from a second-order method in its asymptotic range. If observed order changes substantially, inspect boundary treatment, timestep and solver residual. [NASA's grid convergence guide](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html) covers studies without an exact solution.
 
 ## Turn a small case into a regression check
 
 - **Python** — Install [pytest from PyPI](https://pypi.org/project/pytest/). [Parametrize](https://docs.pytest.org/en/stable/how-to/parametrize.html) the mesh sizes and use [pytest.approx](https://docs.pytest.org/en/stable/reference/reference.html#pytest.approx) for scalar comparisons with explicit absolute and relative tolerances.
 - **Rust** — Add [approx](https://docs.rs/approx/latest/approx/) with `cargo add --dev approx`. Use `assert_relative_eq!` with explicit `epsilon` and `max_relative` for floating-point quantities.
 
-Set an absolute tolerance for values near zero and a relative tolerance for quantities with a meaningful scale. Derive the limits from the discretisation study and expected round-off. Record the units, mesh, timestep and rationale beside the check.
+Use absolute tolerance near zero and relative tolerance for scaled quantities. Derive limits from the discretisation study and expected round-off. Record units, mesh, timestep and rationale.
 
-Keep a separate conservation case. For diffusion with insulated ends and no sources, the domain integral should stay constant. The fixed-temperature example above loses heat through its boundaries, so imposing the same check there would flag a correct solution.
+Use a separate conservation case. For diffusion with insulated ends and no sources, the domain integral should remain constant. The fixed-temperature case loses heat through its boundaries and should not use this check.

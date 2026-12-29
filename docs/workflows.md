@@ -1,10 +1,10 @@
 # Workflow tools
 
-For a fixed sweep of independent cases on Slurm, start with a job array. A workflow engine earns its place when individual stages need to be reused, retried or scheduled separately.
+This page compares Slurm arrays and workflow engines for independent cases and multi-stage simulation pipelines. It also outlines a pilot before scaling a workflow.
 
 ## Choosing a tool
 
-| Campaign | Starting point | Trade-off |
+| Use case | Tool or resource | Guidance |
 | --- | --- | --- |
 | Run the same solver on 200 input decks | [Slurm job arrays](https://slurm.schedmd.com/job_array.html) | One submission can limit concurrency with `--array=0-199%10`. Each task starts with the same resource request, so split cases with very different memory needs. |
 | Run and extend a shared model catalogue | [UCNS3D with common-workflows](ucns3d/workflows.md) | A suite runs the same workflow per model and publishes results for QA. |
@@ -14,10 +14,6 @@ For a fixed sweep of independent cases on Slurm, start with a job array. A workf
 
 ## A pilot before scaling up
 
-Try three cases with a shared mesh and a final comparison plot. Interrupt one solve, resume the campaign, then change only the plotting code. Check which tasks ran again and whether the plot includes exactly the successful cases. A failed solve that leaves a partial output file is a useful way to find gaps in completion checks.
+Run three cases with a shared mesh and comparison plot. Interrupt and resume one solve, then change only the plotting code. Check rerun tasks and plot membership. A partial output from a failed solve tests completion checks.
 
-Keep a manifest mapping each case ID to its inputs, software revision and output directory. For Slurm arrays, use the array task index to look up a row. Job start order can vary.
-
-## Packages on PyPI
-
-[snakemake](https://pypi.org/project/snakemake/) · [parsl](https://pypi.org/project/parsl/)
+Map each case ID to its inputs, software revision and output directory in a manifest. For Slurm arrays, map the task index to a row; job start order is not fixed.

@@ -1,13 +1,11 @@
-# common-analysis interface
+# common-analysis Interface
 
-The example reads UCNS3D VTK snapshots with PyVista in `scripts/fields.py`.
-It checks physical timestamps, excludes ghost cells and selects owned cells
-whose centres lie inside the target. The script computes reductions before
-passing the resulting table to common-analysis.
+This page describes the UCNS3D VTK adaptor, its time-series fields and derived scalar metrics.
+
 
 ## Time series
 
-Each row contains the following fields.
+Each row contains:
 
 | Field | Units | Reduction |
 | --- | --- | --- |
@@ -17,37 +15,27 @@ Each row contains the following fields.
 | `bubble_fraction_target` | 1 | XY-area-weighted bubble volume fraction |
 | `target_n_cells` | 1 | Number of owned target cells |
 
-In `scripts/analyse.py`, the Arrow table becomes a common-analysis time
-series. Field metadata records units and descriptions.
+In `scripts/analyse.py`, the Arrow table becomes a common-analysis time series with units and descriptions in field metadata.
 
-```python
-series = ca.TimeSeries(
-    ds.dataset(table),
-    "s",
-    {
-        name: ca.Field(unit, description, source_name=name, source_units=unit)
-        for name, (unit, description) in FIELDS.items()
-    },
-)
-```
+??? example "Create the common-analysis time series"
 
-A `ca.Run` writes `target_history` and case metadata to `analysis/`.
-The script reopens the run with `ca.open("analysis")` and checks that the
-stored rows match the reductions. It then derives the QA bundle from the
-reopened history.
+    ```python
+    series = ca.TimeSeries(
+        ds.dataset(table),
+        "s",
+        {
+            name: ca.Field(unit, description, source_name=name, source_units=unit)
+            for name, (unit, description) in FIELDS.items()
+        },
+    )
+    ```
+
+`ca.Run` writes `target_history` and case metadata to `analysis/`. The script reopens the run with `ca.open("analysis")`, verifies the stored rows and derives the QA bundle from the reopened history.
 
 ## Scalar metrics
 
-The summary includes the maximum pressure percentile divided by incident
-pressure (`Ap95_target`), maximum target volume fraction (`Mbad_target`), and
-positive mean-pressure excess integrated over time and divided by incident
-pressure times reference time (`Ip_target`). The integral uses the trapezoidal
-rule. Peak times and raw impulse in Pa s are retained. Despite its name,
-`Mbad_target` measures volume fraction, not mass.
+The summary includes maximum pressure percentile divided by incident pressure (`Ap95_target`), maximum target volume fraction (`Mbad_target`), and positive mean-pressure excess integrated over time and normalised by incident pressure and reference time (`Ip_target`). The integral uses the trapezoidal rule. Peak times and raw impulse in Pa s are retained. `Mbad_target` is a volume fraction, not mass.
 
-The reader requires a complete, increasing time window and valid fields.
-Restart segments must be selected explicitly. These checks establish data
-integrity, while mesh convergence and physical validation require separate
-studies.
+The reader requires valid fields and a complete, increasing time window. Select restart segments explicitly. These checks establish data integrity; mesh convergence and physical validation require separate studies.
 
 [Next, QA collection and export](qa.md)

@@ -1,40 +1,40 @@
 # Visualisation
 
-Start with the question you want to answer. To investigate a pressure spike, find the run in a table, plot the probe history, then inspect a slice of the field at the same physical time.
+This page compares tools for inspecting tables, plotting histories and viewing or processing mesh fields.
 
-| Task | Try |
-| --- | --- |
-| Inspect a Parquet or CSV file locally | [Tad](https://www.tadviewer.com/) |
-| Compare probe histories in a local browser | [Streamlit](https://docs.streamlit.io/develop/api-reference/charts/st.line_chart) |
-| Inspect VTU mesh blocks and arrays in Python | [meshio](https://pypi.org/project/meshio/) |
-| Explore a mesh and apply filters interactively | [ParaView](https://docs.paraview.org/en/latest/UsersGuide/index.html) |
-| Inspect a field with a site or solver specific reader | [VisIt](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/) |
-| Repeat the same mesh operation across cases in Python | [PyVista](https://docs.pyvista.org/) |
-| Produce a figure for a report | [Matplotlib](https://matplotlib.org/stable/users/explain/quick_start.html) |
-| Explore curves with zoom and hover labels | [Plotly](https://plotly.com/python/) |
+| Use case | Tool | What it does |
+| --- | --- | --- |
+| Browse Parquet rows, schema and metadata in a terminal | [parqeye](https://pypi.org/project/parqeye/) | Interactive inspection of tabular data without writing a query. |
+| Inspect a Parquet or CSV file locally | [Tad](https://www.tadviewer.com/) | Open and filter a table in a desktop viewer. |
+| Compare probe histories in a local browser | [Streamlit](https://docs.streamlit.io/develop/api-reference/charts/st.line_chart) | Build a small interactive dashboard around selected histories. |
+| Explore a mesh and apply filters interactively | [ParaView](https://docs.paraview.org/en/latest/UsersGuide/index.html) | Desktop viewer for mesh fields, slices and repeatable pipelines. |
+| Inspect a field with a site or solver specific reader | [VisIt](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/) | Desktop viewer with readers provided by a site or solver. |
+| Process, filter and render mesh fields in Python | [PyVista](https://docs.pyvista.org/) | Script mesh operations and render comparable views. |
+| Produce a figure for a report | [Matplotlib](https://matplotlib.org/stable/users/explain/quick_start.html) | Create fixed, labelled plots for papers and reports. |
+| Explore curves with zoom and hover labels | [Plotly](https://plotly.com/python/) | Create interactive plots for transient histories. |
 
 ## Tables and histories
 
-**Tad** opens Parquet files on your computer. Filter to successful runs, group by mesh resolution and sort by peak pressure. If a comparison becomes part of a regression check, record the filters and aggregation in a script so colleagues can reproduce it.
+**Tad** opens local Parquet files for filtering, grouping and sorting. Record filters and aggregations in a script when they form part of a regression check.
 
-**Matplotlib** works well for a fixed set of labelled axes. Plot a reference trace and a candidate trace above a panel showing their difference. Check the time samples align before subtracting.
+Use **Matplotlib** for fixed, labelled axes. Plot reference and candidate traces with their difference; align time samples before subtraction.
 
-**Plotly** is useful when reviewers need to zoom into a transient and identify individual runs by hovering. For a large ensemble, show a summary band and a few selected traces to keep browser interaction responsive.
+Use **Plotly** for zoomable transients and hover labels. For large ensembles, show a summary band and selected traces to preserve browser responsiveness.
 
-### Plot a pressure trace on Linux
+The examples use a `probes.csv` file with one time-ordered row per output time. Install packages in a virtual environment.
 
-The Python packages in these examples are free and open source. Run the commands in a virtual environment. Both plotting examples use a small `probes.csv` with one row per output time, sorted by time.
+??? example "Sample probe CSV"
 
-```csv
-time_s,P1_pa,P2_pa
-0.000,101325,101325
-0.001,104200,101700
-0.002,102000,103500
-```
+    ```csv
+    time_s,P1_pa,P2_pa
+    0.000,101325,101325
+    0.001,104200,101700
+    0.002,102000,103500
+    ```
 
 ??? example "Matplotlib · save a figure from a batch job"
 
-    Install [Matplotlib](https://pypi.org/project/matplotlib/) and [pandas](https://pypi.org/project/pandas/) with `python -m pip install matplotlib pandas`. Save this as `plot.py`.
+    Install [Matplotlib](https://pypi.org/project/matplotlib/) and [pandas](https://pypi.org/project/pandas/) with `python -m pip install matplotlib pandas`. Save as `plot.py`.
 
     ```python
     import matplotlib.pyplot as plt
@@ -49,11 +49,11 @@ time_s,P1_pa,P2_pa
     fig.savefig("pressure.png", dpi=200)
     ```
 
-    Run `MPLBACKEND=Agg python plot.py` on a node without a display. Change the [output filename](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html) to `pressure.pdf` for a vector figure.
+    Run `MPLBACKEND=Agg python plot.py` without a display. Set the [output filename](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html) to `pressure.pdf` for vector output.
 
 ??? example "Streamlit · switch probes in a local dashboard"
 
-    Install [Streamlit](https://pypi.org/project/streamlit/) and pandas with `python -m pip install streamlit pandas`. Save this as `app.py` alongside the CSV.
+    Install [Streamlit](https://pypi.org/project/streamlit/) and pandas with `python -m pip install streamlit pandas`. Save as `app.py` beside the CSV.
 
     ```python
     import pandas as pd
@@ -64,58 +64,55 @@ time_s,P1_pa,P2_pa
     st.line_chart(data, x="time_s", y=probe)
     ```
 
-    From that directory, run the following command and open <http://127.0.0.1:8501/> on the same computer. No hosting account is required.
+    Run this command in that directory, then open <http://127.0.0.1:8501/> on the same computer.
 
     ```bash
     python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
     ```
 
-    Switching probes reruns the script. For large cases, extract a small history table once so that every interaction avoids rereading full fields.
+    Each probe selection reruns the script. For large cases, extract a history table once to avoid rereading full fields.
 
 ## Meshes and fields
 
-Choose between **ParaView** and **VisIt** by opening a representative output with the versions available on your cluster. Check that the reader recognises timesteps, mesh blocks and whether values live on cells or points. A generic HDF5 file may need a reader or a description of its mesh layout.
+Open representative output in **ParaView** and **VisIt** versions available on the cluster. Check timestep and mesh-block detection, and whether values are cell- or point-based. Generic HDF5 files may require a reader or mesh-layout description.
 
 - In **ParaView**, apply a Slice filter through the probe and colour by pressure. Save the pipeline state to repeat the view on a second case.
 - In **VisIt**, create a Pseudocolor plot and add a Slice operator. The [VisIt basics tutorial](https://visit-sphinx-github-user-manual.readthedocs.io/en/v3.2.2/tutorials/VisIt_Basics.html) walks through the controls.
 - In **PyVista**, script the slice origin, normal, camera position and colour limits to render comparable images for a parameter sweep. Check offscreen rendering on one compute node before submitting the full batch.
 
-For large fields, consult the site's remote visualisation guide before copying outputs to a laptop. Compare cases at the same physical time and keep colour limits fixed. An automatically rescaled colour map can make a decaying peak look constant.
+For large fields, use the site's remote visualisation service where available. Compare cases at the same physical time with fixed colour limits; automatic rescaling can hide a decaying peak.
 
-### Inspect a VTU file in Python
+A `.vtu` file stores a VTK unstructured grid. [meshio](https://pypi.org/project/meshio/) reads and converts mesh files; [PyVista](https://docs.pyvista.org/) processes and renders them. See [Python data tools](python-data.md) for meshio details.
 
-A `.vtu` file stores a VTK unstructured grid. Use [meshio](https://pypi.org/project/meshio/) to inspect the cells and array names before plotting. Install [PyVista](https://pypi.org/project/pyvista/) as well if you want an interactive view.
+??? example "Install PyVista"
 
-```bash
-python -m pip install meshio pyvista
-```
+    ```bash
+    python -m pip install pyvista
+    ```
 
-```python
-import meshio
+??? example "Read cell and point arrays with PyVista"
 
-mesh = meshio.read("step_0042.vtu")
-print("Points", mesh.points.shape)
-for block in mesh.cells:
-    print(block.type, len(block.data))
-print("Point arrays", list(mesh.point_data))
-print("Cell arrays", list(mesh.cell_data))
-```
+    ```python
+    import pyvista as pv
 
-On a workstation with a graphical display, append the following to [convert the mesh to a PyVista grid](https://docs.pyvista.org/api/utilities/_autosummary/pyvista.from_meshio.html). This example assumes a scalar cell array named `pressure` in pascals. Substitute the name and units from your solver. For point values, use `preference="point"`.
+    grid = pv.read("step_0042.vtu")
+    print("Points", grid.n_points)
+    print("Cells", grid.n_cells)
+    print("Point arrays", list(grid.point_data))
+    print("Cell arrays", list(grid.cell_data))
+    ```
 
-```python
-import pyvista as pv
+The rendering example assumes a cell array named `pressure` in pascals. Replace the name and units as needed. For point values, set `preference="point"`.
 
-grid = pv.from_meshio(mesh)
-grid.plot(
-    scalars="pressure",
-    preference="cell",
-    scalar_bar_args={"title": "Pressure (Pa)"},
-)
-```
+??? example "Render a pressure field with PyVista"
 
-For a large file, use `pv.read("step_0042.vtu")` directly to avoid keeping both mesh representations in memory.
+    ```python
+    import pyvista as pv
 
-## Packages on PyPI
-
-[meshio](https://pypi.org/project/meshio/) · [pyvista](https://pypi.org/project/pyvista/) · [matplotlib](https://pypi.org/project/matplotlib/) · [pandas](https://pypi.org/project/pandas/) · [streamlit](https://pypi.org/project/streamlit/) · [plotly](https://pypi.org/project/plotly/)
+    grid = pv.read("step_0042.vtu")
+    grid.plot(
+        scalars="pressure",
+        preference="cell",
+        scalar_bar_args={"title": "Pressure (Pa)"},
+    )
+    ```

@@ -50,6 +50,8 @@ nav:
       - Workflow tools: workflows.md
       - How to be a good HPC user: etiquette.md
       - Useful Slurm commands: slurm.md
+      - Useful PBS commands: pbs.md
+      - Useful Moab commands: moab.md
       - Useful Bash commands: bash.md
       - HPC guides: hpc.md
       - Performance profiling: profiling.md

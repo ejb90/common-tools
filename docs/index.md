@@ -5,11 +5,11 @@ hide:
 
 # common-tools
 
-Common Tools is a collection of tools developed and collated for scientific computing.
+Common Tools is a collection of software and guidance for scientific computing.
 
 ## Common projects
 
-The Common Tools project maintains these four tools for building models, running simulations, analysing results and comparing runs.
+The Common Tools project maintains four tools for model building, simulation workflows, analysis and run comparison.
 
 <div class="grid cards" markdown>
 
@@ -39,24 +39,37 @@ The Common Tools project maintains these four tools for building models, running
 
 </div>
 
-See the [UCNS3D example](ucns3d/index.md) for a walkthrough of the workflow, analysis and QA interfaces.
+See the [UCNS3D example](ucns3d/index.md) for a walkthrough of the workflow, analysis and QA interfaces. Each project can also be used independently. Comparisons in common-qa require a run record with the metrics to track.
 
-Each project can be used independently. To compare analysis results in common-qa, prepare a run record with the metrics you want to track.
+## Guide contents
 
-## Recommended tools
+The guides cover simulation planning, HPC use, data analysis, research and software development. Most focus on Linux; cluster procedures and software vary by site.
 
-These guides cover other tools we recommend for scientific modelling and HPC, with a focus on free options for Linux. Package links point to local installs where possible. Cluster access and storage depend on your site.
+### Running and checking simulations
 
-| I want to… | Start here |
-| --- | --- |
-| Find a benchmark and cite it in a report | [Finding papers](papers.md) · [Scientific reports](reports.md) |
-| Investigate solver code with a local model | [LLMs and coding agents](llms.md) · [Project instructions](agents.md) |
-| Check a job or inspect its output | [Slurm commands](slurm.md) · [Bash commands](bash.md) |
-| Share a cluster responsibly | [How to be a good HPC user](etiquette.md) · [HPC guides](hpc.md) |
-| Find the bottleneck and check accuracy | [Performance profiling](profiling.md) · [Numerical verification](verification.md) |
-| Recreate a run after scratch is purged | [Reproducibility](reproducibility.md) · [Data archiving](archiving.md) |
-| Launch a sweep and handle failed jobs | [Workflow tools](workflows.md) · [HPC guides](hpc.md) |
-| Choose a storage layout and read a subset | [File formats](data.md) · [Python data tools](python-data.md) |
-| Calculate a quantity and inspect a field | [Scientific Python](python-science.md) · [Visualisation](visualisation.md) |
-| Set up a workstation or cluster environment | [Editors and IDEs](editors.md) · [Package managers](packages.md) |
-| Maintain code and deploy shared tools | [Coding tools](coding.md) · [CI best practices](ci.md) · [AGENTS.md guidance](agents.md) |
+- [Campaign checklist](campaign.md) — plan a pilot, track attempts, estimate resources and define run acceptance.
+- [Workflow tools](workflows.md) — compare Slurm arrays and workflow engines for independent cases and multi-stage pipelines.
+- [Useful Slurm commands](slurm.md), [Useful PBS commands](pbs.md), [Useful Moab commands](moab.md) and [Useful Bash commands](bash.md) — submit and inspect jobs, read logs and find incomplete outputs.
+- [HPC guides](hpc.md) and [HPC user guidance](etiquette.md) — scheduler, resource and shared-system practices.
+- [Performance profiling](profiling.md) and [Numerical verification](verification.md) — identify runtime bottlenecks and measure numerical error.
+- [Reproducing a simulation](reproducibility.md) and [Data archiving](archiving.md) — record environments, package results and verify a restore.
+
+### Data and visualisation
+
+- [Scientific data formats](data.md) — compare formats for settings, tables, mesh fields and large arrays.
+- [Python for simulation data](python-data.md) — choose libraries for tables, mesh I/O and multidimensional fields.
+- [Scientific Python](python-science.md) — numerical, units and material-property libraries for analysis and reference calculations.
+- [Visualisation](visualisation.md) — inspect tables and meshes, compare histories and create figures.
+
+### Research and writing
+
+- [Finding papers](papers.md) — search literature and manage references and research notes.
+- [LLMs and coding agents](llms.md) — compare local model runtimes and coding agents for scientific code work.
+- [Scientific reports](reports.md) — compare report tools and present methods, evidence and results for review.
+
+### Development and project setup
+
+- [Editors and IDEs](editors.md) and [Package managers and environments](packages.md) — editor setup and dependency management.
+- [Coding tools](coding.md) — find tools for Python checks, Git hosting and compiled solver development.
+- [CI best practices](ci.md) — organise automated build, test and scientific checks.
+- [AGENTS.md guidance](agents.md) — write project instructions and keep reusable research templates.

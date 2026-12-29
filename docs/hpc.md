@@ -1,14 +1,12 @@
 # HPC guides
 
-Start with your cluster's own guide. Check where to run calculations, which account to charge and when scratch files expire. Then use the references below for the task at hand.
+HPC sites differ in schedulers, software environments, storage policies and compute nodes. Consult local documentation first, then use these references for common tasks.
 
-| Task | Where to start | What to look for |
+| Use case | Resource | Guidance |
 | --- | --- | --- |
-| Run a first job | [Slurm quick start](https://slurm.schedmd.com/quickstart.html) | Follow a small job from submission with `sbatch` to inspection with `squeue`. These commands apply to Slurm clusters. |
-| Choose ranks and threads | [ARCHER2 job examples](https://docs.archer2.ac.uk/user-guide/scheduler/) | Compare MPI and hybrid MPI/OpenMP scripts. Adapt core counts, launch commands and partition names to your machine. |
-| Run a parameter sweep | [Slurm job arrays](https://slurm.schedmd.com/job_array.html) | Use one array index per independent case. Group cases with similar memory and time requirements together. |
-| Investigate slow output | [NERSC I/O resources](https://docs.nersc.gov/performance/io/) | Measure time spent writing checkpoints and count files per rank before changing the storage layout. Filesystem tuning depends on the site. |
+| Run a first job | [Slurm quick start](https://slurm.schedmd.com/quickstart.html) | Submit a small job with `sbatch` and inspect it with `squeue`. |
+| Choose ranks and threads | [ARCHER2 job examples](https://docs.archer2.ac.uk/user-guide/scheduler/) | Compare MPI and hybrid MPI/OpenMP layouts; adapt counts, launch commands and partitions to the target site. |
+| Run a parameter sweep | [Slurm job arrays](https://slurm.schedmd.com/job_array.html) | Assign one array index per independent case. Group cases with similar resource requirements. |
+| Investigate slow output | [NERSC I/O resources](https://docs.nersc.gov/performance/io/) | Measure checkpoint time and file counts before changing storage layout. Tuning is site-specific. |
 
-See [workflow tools](workflows.md) for a comparison of arrays and workflow engines.
-
-For day-to-day decisions about login hosts, array limits and resource requests, see [How to be a good HPC user](etiquette.md).
+See [workflow tools](workflows.md) to compare arrays and workflow engines, and [HPC user guidance](etiquette.md) for login hosts, array limits and resource requests.

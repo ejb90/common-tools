@@ -1,43 +1,53 @@
 # Simulation campaign checklist
 
-Before launching a sweep, take one representative case all the way from input generation to the figure you intend to publish. This catches missing variables, unsuitable output intervals and unit mistakes while a rerun is still cheap.
+A simulation campaign is a set of related runs used to answer a research question or compare cases. A pilot checks the inputs, outputs, analysis and resource estimates before a large sweep.
 
-## 1. Define a result you can check
+Before scaling up, check that you can:
 
-For a transient heat calculation, record the peak temperature, its location and the time it occurred. A peak on a coarse output grid can be lower than the real peak even if the solver takes small steps.
+- Define the result you will compare and verify it against a known solution or physical balance.
+- Recreate each case and distinguish retries using stable IDs and recorded inputs.
+- Estimate runtime, storage and file counts, including checkpoints and retries.
+- Identify complete, valid cases and explain exclusions.
+- Restore archived results and regenerate a representative figure.
 
-- Start with a case that has a known solution or a conservation balance. Include source terms and boundary fluxes.
-- [Verify numerical accuracy](verification.md). Vary mesh spacing, timestep and output interval **separately**. Compare the quantity you plan to report and record how much it changes.
-- For a stochastic solver, retain the seeds and repeat enough cases to distinguish sampling variation from a regression.
+## Define a result you can check
 
-## 2. Make each attempt traceable
+Define the quantity to compare. For a transient heat calculation, this may be peak temperature, location and time. A coarse output interval can miss a peak despite small solver timesteps.
 
-Give each physical case a stable ID and every retry a separate directory. Keep a small [JSON manifest](data.md) beside each result. For example,
+Use a case with a known solution or conservation balance, including source terms and boundary fluxes. [Verify numerical accuracy](verification.md) by varying mesh spacing, timestep and output interval separately. Record changes in the reported quantity. For stochastic solvers, retain seeds and repeat cases to distinguish sampling variation from regression.
 
-```json
-{
-  "case": "heat-042",
-  "attempt": 2,
-  "mesh_spacing_m": 0.002,
-  "timestep_s": 0.0001,
-  "output_interval_s": 0.01,
-  "mpi_ranks": 16,
-  "threads_per_rank": 2,
-  "restart_from": "heat-042/attempt-1/checkpoint-0800"
-}
-```
+## Make each attempt traceable
 
-Also capture the exact input deck, mesh checksum, solver revision, local patches, compiler flags, [loaded modules](packages.md) and scheduler job ID. Use the manifest to join results to cases even when jobs finish out of order.
+??? example "Case manifest"
 
-## 3. Budget the sweep
+    Assign each physical case a stable ID and each retry a separate directory. Save this [JSON manifest](data.md) beside each result.
 
-A run that writes 200 snapshots of 250 MB each produces 50 GB. Across 100 cases that becomes **5 TB** before checkpoints and retries. Check both the byte quota and file count limit.
+    ```json
+    {
+      "case": "heat-042",
+      "attempt": 2,
+      "mesh_spacing_m": 0.002,
+      "timestep_s": 0.0001,
+      "output_interval_s": 0.01,
+      "mpi_ranks": 16,
+      "threads_per_rank": 2,
+      "restart_from": "heat-042/attempt-1/checkpoint-0800"
+    }
+    ```
 
-- Compare two rank counts on the same mesh. If doubling the cores cuts wall time by only 20%, the run costs 60% more core-hours.
-- [Time computation and output separately](profiling.md). If writing dominates, investigate [storage layout](data.md) before requesting more cores.
-- Restart a short job from a checkpoint. Compare it with an uninterrupted run at the same physical time and check for duplicate samples at the join.
+Record the input deck, mesh checksum, solver revision, local patches, compiler flags, [loaded modules](packages.md) and scheduler job ID. The manifest links results to cases when jobs finish out of order.
 
-## 4. Decide which runs count
+## Budget the sweep
+
+Estimate output size before the campaign. Two hundred 250 MB snapshots produce 50 GB per run, or 5 TB across 100 cases, before checkpoints and retries. Check byte and file-count quotas.
+
+Compare rank counts on the same mesh. If twice as many cores reduce wall time by 20%, core-hour use increases by 60%. [Measure computation and output separately](profiling.md); if writing dominates, review the [storage layout](data.md) before requesting more cores.
+
+Test restart behavior with a short job. Restart it from a checkpoint, compare against an uninterrupted run at the same physical time, and check for duplicate samples at the join.
+
+## Decide which runs count
+
+Define completion and validity checks before reviewing the sweep. Apply them consistently, then retain the reason for each excluded or incomplete case.
 
 | Symptom | First check |
 | --- | --- |
@@ -46,6 +56,8 @@ A run that writes 200 snapshots of 250 MB each produces 50 GB. Across 100 cases 
 | A field looks different across cases | Fix the colour range, slice plane and physical time in the [viewer](visualisation.md). |
 | A case is missing from a summary | Join the expected case list to the observed runs. Report failed and incomplete attempts alongside completed ones. |
 
-[Archive the input](archiving.md), manifest, comparison script and essential results before scratch storage expires. Regenerate one figure from that archive in a fresh directory.
+## Archive and reproduce a result
 
-Review [cluster etiquette](etiquette.md) before submitting the array and record the [execution environment](reproducibility.md) alongside the inputs.
+[Archive the input](archiving.md), manifest, comparison script and essential results before scratch storage expires. Restore the archive into a fresh directory and regenerate one figure. This checks that the retained files are enough to reproduce a result.
+
+Before submitting the array, review [cluster etiquette](etiquette.md) and record the [execution environment](reproducibility.md) alongside the inputs.

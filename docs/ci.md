@@ -1,6 +1,6 @@
 # CI best practices
 
-Continuous integration (CI) should tell a reviewer whether a change builds, whether the science still holds for a known case and how to reproduce a failure. Start with one small simulation that runs on a Linux CPU in a few seconds.
+Continuous integration (CI) checks builds, scientific results and failure reproducibility. Use a small simulation that runs on a Linux CPU in seconds for routine checks.
 
 ## Choose when to run each check
 
@@ -10,34 +10,34 @@ Continuous integration (CI) should tell a reviewer whether a change builds, whet
 | Scheduled run | Exercise larger meshes, additional compilers, MPI layouts and checkpoint restarts | Investigate drift against the last successful revision. Record the first failing commit when known. |
 | Release candidate | Install the built package in a fresh environment and follow the documented quick start | Publish the exact artifact that passed. |
 
-Move a scheduled check into the merge requirements if it repeatedly catches expensive mistakes and you can reduce it to a small reproducer.
+Make a scheduled check a merge requirement when it catches costly errors and can be reduced to a small case.
 
-## Make the local command match CI
+??? example "CI check script"
 
-For a Python project that keeps Ruff, ty and pytest in its default development dependencies, commit `uv.lock` and save the following as `ci/check.sh`. Run `bash ci/check.sh` from the repository root both locally and on the runner.
+    For a Python project with Ruff, ty and pytest in its development dependencies, commit `uv.lock`. Save as `ci/check.sh` and run from the repository root locally and in CI.
 
-```bash
-set -euo pipefail
-uv sync --locked
-uv run --no-sync ruff check .
-uv run --no-sync ruff format --check .
-uv run --no-sync ty check
-uv run --no-sync pytest -q --junitxml=results.xml
-```
+    ```bash
+    set -euo pipefail
+    uv sync --locked
+    uv run --no-sync ruff check .
+    uv run --no-sync ruff format --check .
+    uv run --no-sync ty check
+    uv run --no-sync pytest -q --junitxml=results.xml
+    ```
 
-[Locked installation](https://docs.astral.sh/uv/concepts/projects/sync/) catches dependency changes that are missing from the lockfile. Use a clean runner and cache dependency downloads. Keep old solver outputs out of the cache so a stale result cannot satisfy a check.
+[Locked installation](https://docs.astral.sh/uv/concepts/projects/sync/) detects dependency changes missing from the lockfile. Use a clean runner and cache dependency downloads, not solver outputs.
 
-In [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), run the script in a checkout with uv installed and retain the XML file when pytest fails. In [GitLab CI](https://docs.gitlab.com/ci/testing/unit_test_reports/), declare `results.xml` as a JUnit report. Let the script's exit status determine whether the job passes.
+In [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), run the script with uv installed and retain the XML report on failure. In [GitLab CI](https://docs.gitlab.com/ci/testing/unit_test_reports/), declare `results.xml` as a JUnit report. Use the script's exit status as the job result.
 
 ## Check a physical result
 
-A heat solver can exit successfully after writing only its initial condition. For the [diffusion example](verification.md), check the following in order.
+A heat solver may exit successfully after writing only its initial condition. For the [diffusion example](verification.md), check:
 
 1. **Completion.** Confirm the final time is 0.05 within the chosen time tolerance. Reject missing samples and non-finite temperatures.
 2. **Accuracy.** Compare the computed field with the exact solution at the recorded time. Report the largest absolute error, its location and the allowed error for that mesh.
 3. **Convergence.** In a scheduled run, halve the mesh spacing twice and check the observed order. Keep the temporal error small enough to isolate the spatial scheme.
 
-When a reference value changes, include the old and new values, units and a physical or numerical explanation in the review. Derive tolerances from a refinement study or expected rounding error. Avoid automatically regenerating references after a failure.
+For changed reference values, report old and new values, units and the physical or numerical reason. Derive tolerances from refinement results or rounding error. Do not regenerate references automatically after failures.
 
 ## Keep cluster jobs bounded
 
@@ -48,4 +48,4 @@ When a reference value changes, include the old and new values, units and a phys
 
 ## Leave enough evidence to debug
 
-Keep the failing case, command, commit, [environment](reproducibility.md), exit status and a small difference plot. Upload reports even when the numerical check fails. For large fields, retain a diagnostic slice and link to the [archived run](archiving.md) instead of uploading every timestep.
+Retain the failing case, command, commit, [environment](reproducibility.md), exit status and a difference plot. Upload reports on failure. For large fields, retain a diagnostic slice and link to the [archived run](archiving.md) instead of uploading every timestep.

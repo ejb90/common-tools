@@ -1,8 +1,6 @@
 # Scientific data formats
 
-A single run might produce a JSON manifest, pressure fields in HDF5 and one row in a Parquet results table. That lets a colleague compare peak pressures without opening every field.
-
-Expand a format to see where it works well and what can go wrong.
+Scientific simulations produce data at different scales, from small run manifests to large mesh fields and tables of results. Standard formats make it easier to inspect, analyse and share those outputs, while custom layouts may be needed for solver-specific data. The formats below describe common choices and their trade-offs.
 
 ??? info "JSON · Run settings and provenance"
 

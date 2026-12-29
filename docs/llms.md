@@ -1,25 +1,18 @@
 # LLMs and coding agents
 
-Use a language model to trace a calculation across source files, explain a compiler error or draft a plotting script. Start with a question whose answer you can check independently.
+Language models can explain code and errors, while coding agents can inspect and modify repositories. Verify their output against the code, tests and scientific assumptions. This page compares local runtimes and coding agents.
 
 ## Choose a Linux setup
 
-| Tool | When to use it | Getting started |
+| Tool | Use case | Getting started |
 | --- | --- | --- |
-| [Ollama](https://docs.ollama.com/linux) | Run a model on your workstation for a short question about an equation or log extract. | Try `ollama run qwen3:8b` if the [model](https://ollama.com/library/qwen3:8b) fits your machine. The first run downloads the weights. |
-| [OpenCode](https://opencode.ai/) | Follow an input parameter from a case file through the reader to the solver. | From the checkout, use [`ollama launch opencode`](https://docs.ollama.com/integrations/opencode) and select a local coding model. |
-| [Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli) | Review a proposed change, inspect a diff or work through a small reproducer in the terminal. | Use [`ollama launch codex`](https://docs.ollama.com/integrations/codex) or run `codex --oss --local-provider ollama` with a suitable installed model. |
+| [Ollama](https://docs.ollama.com/linux) | Run a model on a workstation or provide a local model endpoint to another tool. | Run `ollama run qwen3:8b` if the [model](https://ollama.com/library/qwen3:8b) fits the machine. The first run downloads the weights. |
+| [vLLM](https://docs.vllm.ai/en/stable/getting_started/quickstart/) | Serve models through an API for concurrent users or applications, especially on GPU servers. | Follow the quickstart to install vLLM and run `vllm serve` with a supported model. |
+| [OpenCode](https://opencode.ai/) | Inspect a repository, trace code and propose or make changes using configured tools. | Connect it to a hosted or local model provider from the checkout. |
+| [Codex CLI](https://developers.openai.com/codex/cli/) | Review changes, inspect diffs and investigate small reproducers in the terminal. | Follow the [Codex CLI setup guide](https://developers.openai.com/codex/cli/). For a local model, use [`ollama launch codex`](https://docs.ollama.com/integrations/codex). |
+| [Cline](https://github.com/cline/cline) | Work interactively in an IDE or terminal while the agent edits files and runs commands under your approval. | Install the editor extension or CLI and configure a model provider. |
+| [Aider](https://aider.chat/) | Make a focused change in a Git repository and review the resulting diff in the terminal. | Install Aider and configure a supported model provider before starting it in the checkout. |
 
-The local route uses your own CPU or GPU and needs no paid inference service. Choose a downloaded model with tool support for agent tasks. Hosted models can incur charges. Check the selected provider and any external tools before sharing unpublished inputs. On a cluster, use an approved compute allocation for inference.
-
-## Worked example · investigate a lost order of accuracy
-
-Suppose a diffusion solver converges at first order after a boundary condition change. Give the agent the two revisions, mesh sizes, timestep, error norm and a small case. A useful first prompt is specific about what evidence to return.
-
-> Compare the boundary stencil before and after this change. Trace how each ghost value enters the first interior cell. Cite the files and functions. Derive the leading error term for a smooth field and suggest one experiment that separates boundary error from timestep error. Leave the code unchanged.
-
-1. **Inspect the evidence.** Open the cited functions. Check the normal direction, cell-centre distance and whether the stored values are point samples or cell averages.
-2. **Check the maths.** Derive the stencil independently. Compare the agent's prediction with a [mesh refinement study](verification.md) using a smaller timestep.
-3. **Review the change.** Ask for a minimal diff and a small regression case. Check whether the proposed fix also changes tolerances, reference outputs or input data.
+Compare model capability, speed and price with [Artificial Analysis](https://artificialanalysis.ai/models/), then evaluate shortlisted models on representative tasks. Local inference uses workstation or cluster hardware; hosted models may incur charges. Check model tool support for agent tasks and review provider and external-tool data handling before sharing unpublished inputs. Use an approved compute allocation for cluster inference.
 
 Put recurring project conventions in [AGENTS.md](agents.md). When an answer mentions a paper, [find the original](papers.md) and check the relevant equation before citing it in a [report](reports.md).
