@@ -57,11 +57,6 @@ nav:
       - Performance profiling: profiling.md
       - Numerical verification: verification.md
       - Mesh generation and quality: mesh-generation.md
-  - UCNS3D example:
-      - Overview: ucns3d/index.md
-      - common-workflows: ucns3d/workflows.md
-      - common-analysis: ucns3d/analysis.md
-      - common-qa and export: ucns3d/qa.md
   - Reproducibility:
       - Reproducing a run: reproducibility.md
       - Data archiving: archiving.md
@@ -81,6 +76,11 @@ nav:
       - Coding tools: coding.md
       - CI best practices: ci.md
       - AGENTS.md guidance: agents.md
+  - Multi-Physics Workflow Example:
+      - Overview: ucns3d/index.md
+      - common-workflows: ucns3d/workflows.md
+      - common-analysis: ucns3d/analysis.md
+      - common-qa and export: ucns3d/qa.md
   - Contributing: contributing.md
 
 plugins:
