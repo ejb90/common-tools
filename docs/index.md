@@ -52,13 +52,15 @@ The guides cover simulation planning, HPC use, data analysis, research and softw
 - [Useful Slurm commands](slurm.md), [Useful PBS commands](pbs.md), [Useful Moab commands](moab.md) and [Useful Bash commands](bash.md) — submit and inspect jobs, read logs and find incomplete outputs.
 - [HPC guides](hpc.md) and [HPC user guidance](etiquette.md) — scheduler, resource and shared-system practices.
 - [Performance profiling](profiling.md) and [Numerical verification](verification.md) — identify runtime bottlenecks and measure numerical error.
+- [Mesh generation and quality](mesh-generation.md) — create solver-ready meshes and check geometry tags, element quality and refinement.
 - [Reproducing a simulation](reproducibility.md) and [Data archiving](archiving.md) — record environments, package results and verify a restore.
 
 ### Data and visualisation
 
 - [Scientific data formats](data.md) — compare formats for settings, tables, mesh fields and large arrays.
-- [Python for simulation data](python-data.md) — choose libraries for tables, mesh I/O and multidimensional fields.
-- [Scientific Python](python-science.md) — numerical, units and material-property libraries for analysis and reference calculations.
+- [Python for simulation data](python-data.md) — choose libraries for tables, distributed data, mesh I/O and multidimensional fields.
+- [Scientific Python](python-science.md) — numerical, symbolic, unit, geometry and graph libraries for analysis and reference calculations.
+- [Uncertainty quantification](uq.md) — propagate uncertain inputs, rank influential parameters and plan calibration studies.
 - [Visualisation](visualisation.md) — inspect tables and meshes, compare histories and create figures.
 
 ### Research and writing
@@ -70,6 +72,6 @@ The guides cover simulation planning, HPC use, data analysis, research and softw
 ### Development and project setup
 
 - [Editors and IDEs](editors.md) and [Package managers and environments](packages.md) — editor setup and dependency management.
-- [Coding tools](coding.md) — find tools for Python checks, Git hosting and compiled solver development.
+- [Coding tools](coding.md) — find tools for Python checks, runtime data validation, Git hosting and compiled solver development.
 - [CI best practices](ci.md) — organise automated build, test and scientific checks.
 - [AGENTS.md guidance](agents.md) — write project instructions and keep reusable research templates.

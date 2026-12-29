@@ -12,6 +12,10 @@ These tools support Python testing, repository management and compiled solver de
     - [pytest-regressions](https://pytest-regressions.readthedocs.io/en/latest/) — compare outputs against saved reference data.
 - [ty](https://docs.astral.sh/ty/) — static type checking
 
+## Runtime validation with Pydantic
+
+[Pydantic](https://pydantic.dev/docs/validation/latest/get-started/) defines typed models that validate and serialise structured data such as solver settings, run manifests and command-line configuration. It can also generate JSON Schema for external tools. Use explicit validators for domain rules such as valid units or mutually compatible options; type validation alone does not establish that a scientific input is physically meaningful.
+
 ## Repositories and deployment
 
 - [gitconductor](https://gitconductor.readthedocs.io/en/latest/) manages solvers, input generators and readers across nested GitLab groups. Review the group tree and repository status before applying cross-project changes. See the [repository](https://github.com/ejb90/gitconductor) for setup.

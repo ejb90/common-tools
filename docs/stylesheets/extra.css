@@ -95,3 +95,204 @@
 .md-typeset .grid.cards strong { font-size: 1rem }
 .md-typeset details { font-size: .76rem }
 .md-typeset table:not([class]) { font-size: .73rem }
+
+.md-typeset .role-badge {
+  display: inline-block;
+  padding: .14rem .48rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.md-typeset .role-runtime {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.md-typeset .role-server {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .role-agent {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+
+.md-typeset .role-editor {
+  color: #9a3412;
+  background: #ffedd5;
+  border-color: #fed7aa;
+}
+
+.md-typeset .role-terminal {
+  color: #155e75;
+  background: #cffafe;
+  border-color: #a5f3fc;
+}
+
+.md-typeset .tool-badge {
+  display: inline-block;
+  padding: .14rem .48rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.md-typeset .tool-typeset {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .tool-reference {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+
+.md-typeset .tool-format {
+  color: #155e75;
+  background: #cffafe;
+  border-color: #a5f3fc;
+}
+
+.md-typeset .tool-style {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .tool-search {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.md-typeset .tool-repository {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .tool-notes {
+  color: #9a3412;
+  background: #ffedd5;
+  border-color: #fed7aa;
+}
+
+.md-typeset .tool-python {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.md-typeset .tool-mesh,
+.md-typeset .tool-cli {
+  color: #155e75;
+  background: #cffafe;
+  border-color: #a5f3fc;
+}
+
+.md-typeset .tool-desktop {
+  color: #9a3412;
+  background: #ffedd5;
+  border-color: #fed7aa;
+}
+
+.md-typeset .tool-dashboard {
+  color: #854d0e;
+  background: #fef9c3;
+  border-color: #fef08a;
+}
+
+.md-typeset .tool-plot {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .method-propagation {
+  color: #155e75;
+  background: #cffafe;
+  border-color: #a5f3fc;
+}
+
+.md-typeset .method-sensitivity,
+.md-typeset .tool-sensitivity {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.md-typeset .method-estimation {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+
+.md-typeset .method-design {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .method-optimization,
+.md-typeset .tool-optimization {
+  color: #9a3412;
+  background: #ffedd5;
+  border-color: #fed7aa;
+}
+
+.md-typeset .tool-study {
+  color: #155e75;
+  background: #cffafe;
+  border-color: #a5f3fc;
+}
+
+.md-typeset .tool-uq {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .tool-distributed {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.md-typeset .tool-geometry {
+  color: #9a3412;
+  background: #ffedd5;
+  border-color: #fed7aa;
+}
+
+.md-typeset .tool-graph {
+  color: #6b21a8;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+.md-typeset .tool-mcmc {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .role-badge {
+  filter: brightness(.82) saturate(.9);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .tool-badge {
+  filter: brightness(.82) saturate(.9);
+}

@@ -56,6 +56,7 @@ nav:
       - HPC guides: hpc.md
       - Performance profiling: profiling.md
       - Numerical verification: verification.md
+      - Mesh generation and quality: mesh-generation.md
   - UCNS3D example:
       - Overview: ucns3d/index.md
       - common-workflows: ucns3d/workflows.md
@@ -68,6 +69,7 @@ nav:
       - File formats: data.md
       - Python data tools: python-data.md
       - Scientific Python: python-science.md
+      - Uncertainty quantification: uq.md
       - Visualisation: visualisation.md
   - Research and writing:
       - Finding papers: papers.md

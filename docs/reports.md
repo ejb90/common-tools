@@ -1,62 +1,24 @@
 # Scientific reports
 
-This page compares local report tools and outlines how to present methods, results and supporting evidence for review.
+This page compares report tools and explains how to manage citations and present simulation results for review.
 
-| Local Linux tool | Use case | Build command |
-| --- | --- | --- |
-| [LaTeX with TeX Live](https://www.latex-project.org/get/) | A thesis or paper with equations, cross-references and publisher templates. [latexmk](https://ctan.org/pkg/latexmk) handles the repeated compilation steps. | `latexmk -pdf report.tex` |
-| [Typst CLI](https://github.com/typst/typst) | A short technical note with fast PDF previews. Check the submission format before adopting it for a journal. Install with `cargo install --locked typst-cli`. | `typst compile report.typ` |
-| [Quarto](https://quarto.org/docs/authoring/citations.html) | A browsable report combining Markdown, plots and computed tables. Keep solver execution separate so a rebuild stays cheap. | `quarto render report.qmd --to html` |
+| Tool | Type | Use case | More links |
+| --- | --- | --- | --- |
+| [LaTeX with TeX Live](https://www.latex-project.org/get/) | <span class="tool-badge tool-typeset">Typesetting</span> | Write a thesis or paper with equations, cross-references and publisher templates. Build with `latexmk -pdf report.tex`. | [latexmk](https://ctan.org/pkg/latexmk) · [LaTeX project](https://www.latex-project.org/help/documentation/) |
+| [Typst CLI](https://typst.app/docs/) | <span class="tool-badge tool-typeset">Typesetting</span> | Write a technical note with fast PDF previews. Install with `cargo install --locked typst-cli`; build with `typst compile report.typ`. Check journal requirements first. | [CLI reference](https://typst.app/docs/reference/cli/) · [Typst packages](https://typst.app/universe/) |
+| [Quarto](https://quarto.org/docs/) | <span class="tool-badge tool-typeset">Typesetting</span> | Build a report from Markdown, plots and computed tables. Keep solver execution separate so rebuilding the report stays quick. Run `quarto render report.qmd --to html`. | [Citations](https://quarto.org/docs/authoring/citations.html) · [Get started](https://quarto.org/docs/get-started/) |
 
-## Cite a method and report your own result
+## Reference management and bibliography files
 
-Save the [Zotero bibliography](papers.md) as `references.bib` beside the report. Replace `salari2000` with the citation key for the source. The examples cite the method and leave space for measured errors.
+Manage publication details in a reference manager, then export a bibliography file for the report. The [Finding papers guide](papers.md#research-notes-and-references) covers Zotero, BibTeX export and citation-key checks. Keep the bibliography file, report source and style file together so the references can be rebuilt.
 
-=== "LaTeX"
+| Tool | Type | Use case | More links |
+| --- | --- | --- | --- |
+| [BibTeX](https://ctan.org/pkg/bibtex) and [BibLaTeX](https://ctan.org/pkg/biblatex) | <span class="tool-badge tool-format">Bibliography format</span> | Store references in `.bib` files with citation keys. LaTeX templates may require a particular backend; Typst and Quarto also read `.bib` references. | [Biber](https://ctan.org/pkg/biber) |
+| [CSL](https://citationstyles.org/) | <span class="tool-badge tool-style">Citation style</span> | Apply a consistent citation and bibliography style in supported Quarto or Typst workflows. | [Zotero styles](https://www.zotero.org/styles) · [CSL styles repository](https://github.com/citation-style-language/styles) |
+| [Zotero](https://www.zotero.org/support/installation) | <span class="tool-badge tool-reference">Reference manager</span> | Collect and verify citation records, organise papers and export selected records for a report. | [Exporting](https://www.zotero.org/support/kb/exporting) · [Better BibTeX](https://retorque.re/zotero-better-bibtex/) |
 
-    Save as `report.tex`. This example uses BibTeX. Follow the journal template if it specifies a different bibliography backend.
-
-    ```latex
-    \documentclass{article}
-    \begin{document}
-    \section{Spatial convergence}
-    We used the method of manufactured solutions~\cite{salari2000}.
-    For successive mesh spacings $h$ and $h/2$, we estimated
-    \[
-      p = \log_2(E_h/E_{h/2}).
-    \]
-    \bibliographystyle{plain}
-    \bibliography{references}
-    \end{document}
-    ```
-
-=== "Typst"
-
-    Save as `report.typ`. The [bibliography function](https://typst.app/docs/reference/model/bibliography/) reads the same BibTeX file.
-
-    ```typst
-    = Spatial convergence
-    We used the method of manufactured solutions @salari2000.
-    We halved the mesh spacing between successive runs.
-
-    #bibliography("references.bib")
-    ```
-
-=== "Quarto"
-
-    Save as `report.qmd`. Quarto resolves the citation when rendering the document.
-
-    ```markdown
-    ---
-    title: Spatial convergence
-    bibliography: references.bib
-    ---
-
-    We used the method of manufactured solutions [@salari2000].
-    We halved the mesh spacing between successive runs.
-
-    ## References
-    ```
+Check imported metadata, DOI, author list and publication version before submission. Use the journal or institution template when it specifies a citation backend or style.
 
 ## Make the result reviewable
 

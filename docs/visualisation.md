@@ -2,16 +2,16 @@
 
 This page compares tools for inspecting tables, plotting histories and viewing or processing mesh fields.
 
-| Use case | Tool | What it does |
-| --- | --- | --- |
-| Browse Parquet rows, schema and metadata in a terminal | [parqeye](https://pypi.org/project/parqeye/) | Interactive inspection of tabular data without writing a query. |
-| Inspect a Parquet or CSV file locally | [Tad](https://www.tadviewer.com/) | Open and filter a table in a desktop viewer. |
-| Compare probe histories in a local browser | [Streamlit](https://docs.streamlit.io/develop/api-reference/charts/st.line_chart) | Build a small interactive dashboard around selected histories. |
-| Explore a mesh and apply filters interactively | [ParaView](https://docs.paraview.org/en/latest/UsersGuide/index.html) | Desktop viewer for mesh fields, slices and repeatable pipelines. |
-| Inspect a field with a site or solver specific reader | [VisIt](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/) | Desktop viewer with readers provided by a site or solver. |
-| Process, filter and render mesh fields in Python | [PyVista](https://docs.pyvista.org/) | Script mesh operations and render comparable views. |
-| Produce a figure for a report | [Matplotlib](https://matplotlib.org/stable/users/explain/quick_start.html) | Create fixed, labelled plots for papers and reports. |
-| Explore curves with zoom and hover labels | [Plotly](https://plotly.com/python/) | Create interactive plots for transient histories. |
+| Tool | Type | Use case | More links |
+| --- | --- | --- | --- |
+| [parqeye](https://pypi.org/project/parqeye/) | <span class="tool-badge tool-cli">CLI data viewer</span> | Browse Parquet rows, schema and metadata in a terminal without writing a query. | [Python data tools](python-data.md) |
+| [Tad](https://www.tadviewer.com/) | <span class="tool-badge tool-desktop">Desktop viewer</span> | Open and filter a local Parquet or CSV table. | [Quick start](https://www.tadviewer.com/quickstart) |
+| [Streamlit](https://docs.streamlit.io/develop/api-reference/charts/st.line_chart) | <span class="tool-badge tool-dashboard">Dashboard</span> | Build a local browser dashboard to compare probe histories. | [Get started](https://docs.streamlit.io/get-started) |
+| [ParaView](https://docs.paraview.org/en/latest/UsersGuide/index.html) | <span class="tool-badge tool-desktop">Desktop viewer</span> | Explore mesh fields, slices and repeatable visualisation pipelines. | [Tutorials](https://docs.paraview.org/en/latest/Tutorials/index.html) |
+| [VisIt](https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/) | <span class="tool-badge tool-desktop">Desktop viewer</span> | Inspect fields with readers supplied by a site or solver. | [VisIt basics](https://visit-sphinx-github-user-manual.readthedocs.io/en/v3.2.2/tutorials/VisIt_Basics.html) |
+| [PyVista](https://docs.pyvista.org/) | <span class="tool-badge tool-python">Python library</span> | Process, filter and render mesh fields with scripted, repeatable views. | [Filtering examples](https://docs.pyvista.org/examples/01-filter/index.html) |
+| [Matplotlib](https://matplotlib.org/stable/users/explain/quick_start.html) | <span class="tool-badge tool-plot">Plotting library</span> | Produce fixed, labelled figures for papers and reports. | [Save figures](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html) |
+| [Plotly](https://plotly.com/python/) | <span class="tool-badge tool-plot">Plotting library</span> | Explore curves with zoom and hover labels in interactive plots. | [Line charts](https://plotly.com/python/line-charts/) |
 
 ## Tables and histories
 
