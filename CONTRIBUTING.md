@@ -29,3 +29,17 @@ Follow the repository's existing conventions and development guide. Add focused 
 ## Pull requests
 
 Describe the change, its motivation and the checks you ran. Include relevant limitations and update the changelog when the project maintains one.
+
+## Suite configuration
+
+The Common Tools repositories use MIT licence metadata and a checked-in `LICENSE.md`.
+Use Python 3.12 for local development and test Python 3.12, 3.13 and 3.14 in CI.
+Projects with dependency limits should declare them in `requires-python` and
+retain dedicated integration checks.
+
+Use `uv` and commit `uv.lock` with dependency or Python changes. The standard
+GitHub Actions layout uses `test.yml` for quality, test and package checks,
+and `pages.yml` for strict documentation builds and deployment from `main`.
+Documentation-only repositories omit package builds. Keep specialised release
+and integration workflows separate. Upload JUnit and coverage reports per
+Python version.

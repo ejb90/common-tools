@@ -17,7 +17,7 @@ Part of the [Common Tools suite](https://ejb90.github.io/common-tools/).
 
 ## Quick start
 
-Install [uv](https://docs.astral.sh/uv/) and use Python 3.14.
+Install [uv](https://docs.astral.sh/uv/) and use Python 3.12.
 
 ```sh
 uv sync --locked
@@ -46,4 +46,4 @@ See the [contributing guide](CONTRIBUTING.md).
 
 ## Licence
 
-No licence is currently declared.
+Released under the [MIT licence](LICENSE.md).

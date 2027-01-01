@@ -3,7 +3,9 @@ name = "common-tools"
 version = "0.1.0"
 description = "Documentation for scientific modelling and HPC tools"
 readme = "README.md"
-requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.12"
 dependencies = [
     "mkdocs>=1.6,<2",
     "mkdocs-material>=9.8,<10",

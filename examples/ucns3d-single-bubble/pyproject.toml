@@ -1,7 +1,7 @@
 [project]
 name = "ucns3d-single-bubble-example"
 version = "0.1.0"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.12,<3.15"
 dependencies = ["common-workflows", "common-analysis", "common-qa", "numpy>=2", "pyvista>=0.46", "pyarrow>=24", "pyyaml>=6"]
 
 [tool.uv]

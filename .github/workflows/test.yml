@@ -10,13 +10,29 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3
         with:
-          python-version: "3.14"
+          python-version: "3.12"
+      - run: uv sync --locked --group dev
+      - run: uv run --locked ruff check scripts tests
+      - run: uv run --locked ruff format --check scripts tests
+      - run: uv run --locked ty check scripts tests
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: ${{ matrix.python-version }}
       - run: uv sync --locked --group dev
       - name: Test with pytest
         run: uv run --locked pytest --cov=scripts --cov-report=xml --junitxml=junit.xml -o junit_family=legacy
@@ -24,7 +40,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: test-reports
+          name: test-reports-py${{ matrix.python-version }}
           path: |
             junit.xml
             coverage.xml

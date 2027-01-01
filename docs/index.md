@@ -21,7 +21,7 @@ The Common Tools project maintains four tools for model building, simulation wor
 
 -   :material-graph-outline: **common-workflows**
 
-    Stage inputs, inspect a task graph and recover workflows on macOS or Linux. Slurm support is experimental. The repository has no declared licence, so check reuse terms before adopting it.
+    Stage inputs, inspect a task graph and recover workflows on macOS or Linux. Slurm support is experimental. Released under the MIT licence.
 
     [Documentation](https://ejb90.github.io/common-workflows/) · [Source](https://github.com/ejb90/common-workflows)
 
