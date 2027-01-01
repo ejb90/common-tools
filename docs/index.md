@@ -41,7 +41,7 @@ Common Tools comprises five projects for model building, simulation workflows, a
 
     Connect expected cases, workflow task outcomes and verified results to saved analysis runs. Report partial coverage without losing failed cases.
 
-    [Project guide](experiments.md) · [Source](https://github.com/ejb90/common-experiments)
+    [Documentation](https://ejb90.github.io/common-experiments/) · [Source](https://github.com/ejb90/common-experiments)
 
 </div>
 
