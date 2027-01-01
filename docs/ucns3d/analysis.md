@@ -38,4 +38,4 @@ The summary includes maximum pressure percentile divided by incident pressure (`
 
 The reader requires valid fields and a complete, increasing time window. Select restart segments explicitly. These checks establish data integrity; mesh convergence and physical validation require separate studies.
 
-[Next, QA collection and export](qa.md)
+[Next, experiment case tracking](experiments.md)

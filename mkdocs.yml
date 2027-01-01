@@ -76,10 +76,12 @@ nav:
       - Coding tools: coding.md
       - CI best practices: ci.md
       - AGENTS.md guidance: agents.md
+  - Experiment tracking: experiments.md
   - Multi-Physics Workflow Example:
       - Overview: ucns3d/index.md
       - common-workflows: ucns3d/workflows.md
       - common-analysis: ucns3d/analysis.md
+      - common-experiments: ucns3d/experiments.md
       - common-qa and export: ucns3d/qa.md
   - Contributing: contributing.md
 

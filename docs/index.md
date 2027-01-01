@@ -9,7 +9,7 @@ Common Tools is a collection of software and guidance for scientific computing.
 
 ## Common projects
 
-The Common Tools project maintains four tools for model building, simulation workflows, analysis and run comparison.
+Common Tools comprises five projects for model building, simulation workflows, analysis, experiment tracking and run comparison.
 
 <div class="grid cards" markdown>
 
@@ -21,7 +21,7 @@ The Common Tools project maintains four tools for model building, simulation wor
 
 -   :material-graph-outline: **common-workflows**
 
-    Stage inputs, inspect a task graph and recover workflows on macOS or Linux. Slurm support is experimental. Released under the MIT licence.
+    Stage inputs, inspect a task graph and recover workflows on macOS or Linux. Run production workflows on Slurm with jobs and arrays; validate the configuration on your target cluster. Released under the MIT licence.
 
     [Documentation](https://ejb90.github.io/common-workflows/) · [Source](https://github.com/ejb90/common-workflows)
 
@@ -37,9 +37,15 @@ The Common Tools project maintains four tools for model building, simulation wor
 
     [Documentation](https://ejb90.github.io/common-qa/) · [Source](https://github.com/ejb90/common-qa)
 
+-   :material-flask-outline: **common-experiments**
+
+    Connect expected cases, workflow task outcomes and verified results to saved analysis runs. Report partial coverage without losing failed cases.
+
+    [Project guide](experiments.md) · [Source](https://github.com/ejb90/common-experiments)
+
 </div>
 
-See the [Multi-Physics Workflow Example](ucns3d/index.md) for a walkthrough of the workflow, analysis and QA interfaces. Each project can also be used independently. Comparisons in common-qa require a run record with the metrics to track.
+See the [Multi-Physics Workflow Example](ucns3d/index.md) for the workflow, analysis, experiment and QA interfaces. Each project can also be used independently. Comparisons in common-qa require a run record with the metrics to track.
 
 ## Guide contents
 

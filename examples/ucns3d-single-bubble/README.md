@@ -11,6 +11,10 @@ inputs, raw fields and analyses; common-analysis stores reduced time histories;
 common-qa receives one metadata object and Parquet artifact per case. A separate
 collection command builds the suite DuckDB database with a single writer.
 
+The [common-experiments integration](../../docs/ucns3d/experiments.md) can index
+expected cases, task outcomes and verified analysis artifacts for partial coverage.
+It is separate from this example's locked environment and QA collector.
+
 ## Install
 
 Keep `common-workflows` in a sibling checkout alongside `common-tools`, then run these commands from `common-tools/examples/ucns3d-single-bubble`:
